@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 7: Zeroes and Ones—Understanding Number Bases">
+  <title>CS1 – Lesson 7: Zeroes and Ones—Understanding Number Bases</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 7: Zeroes and Ones—Understanding Number Bases</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. What Is a Base?</h2>
+<p>In a <strong>positional number system</strong>, a digit's value depends on its position. The <strong>base</strong> tells us how many different digits we use and how the place values grow. In base <em>b</em>, the digits represent values from 0 through b − 1, and each place is worth b times the place immediately to its right.</p>
+<p>Decimal is base 10. It uses ten digits: 0, 1, 2, 3, 4, 5, 6, 7, 8, 9. Its whole-number places, from right to left, are 1, 10, 100, 1,000, … . These are powers of ten: 10<sup>0</sup>, 10<sup>1</sup>, 10<sup>2</sup>, 10<sup>3</sup>, … . Any nonzero number raised to the power 0 is 1.</p>
+<p><strong>453 = 4 × 100 + 5 × 10 + 3 × 1.</strong></p>
+<p>The digit 5 contributes 50 because it is in the tens place. In 534, the same digit contributes 500. To the right of the decimal point, place values continue as 1/10, 1/100, … :</p>
+<p>453.25 = 4 × 100 + 5 × 10 + 3 × 1 + 2 × (1/10) + 5 × (1/100).</p>
+<p>Changing the base changes the digits and the place values, not the quantity being represented. A small subscript identifies the base: 10<sub>2</sub> and 10<sub>10</sub> are different quantities. In any base, <strong>10 means one group of that base and zero ones</strong>.</p>
+</section><section><h2>2. Binary: Base Two</h2>
+<p>Binary uses only 0 and 1. Its place values double as we move left:</p>
+<table><thead><tr><th scope="col">Power</th><th scope="col">2⁷</th><th scope="col">2⁶</th><th scope="col">2⁵</th><th scope="col">2⁴</th><th scope="col">2³</th><th scope="col">2²</th><th scope="col">2¹</th><th scope="col">2⁰</th></tr></thead><tbody><tr><td>Place value</td><td>128</td><td>64</td><td>32</td><td>16</td><td>8</td><td>4</td><td>2</td><td>1</td></tr></tbody></table>
+<p>A 1 includes that power of two; a 0 leaves it out. Each place is still necessary: zeros keep the other digits in their correct positions.</p>
+<p>For example, 110010<sub>2</sub> = 1 × 32 + 1 × 16 + 0 × 8 + 0 × 4 + 1 × 2 + 0 × 1 = 50<sub>10</sub>.</p>
+<p>A binary digit is a <strong>bit</strong>. Digital hardware represents bits using two distinguishable states, such as two voltage ranges. We often describe these informally as off and on; the symbols 0 and 1 represent the states.</p>
+</section><section><h2>3. Count and Carry</h2>
+<p>In decimal, after 9 we run out of single digits and write 10. In binary, we run out after 1: the next number is 10<sub>2</sub>, which means two.</p>
+<table><thead><tr><th scope="col">Decimal</th><th scope="col">0</th><th scope="col">1</th><th scope="col">2</th><th scope="col">3</th><th scope="col">4</th><th scope="col">5</th><th scope="col">6</th><th scope="col">7</th><th scope="col">8</th></tr></thead><tbody><tr><td>Binary</td><td>0</td><td>1</td><td>10</td><td>11</td><td>100</td><td>101</td><td>110</td><td>111</td><td>1000</td></tr></tbody></table>
+<p>Adding 1 to 111<sub>2</sub> carries through all three columns and gives 1000<sub>2</sub>, just as adding 1 to 999<sub>10</sub> gives 1000<sub>10</sub>.</p>
+</section><section><h2>4. Binary to Decimal</h2>
+<p>Multiply each digit by its place value, then add:</p>
+<table><thead><tr><th scope="col">Place value</th><th scope="col">32</th><th scope="col">16</th><th scope="col">8</th><th scope="col">4</th><th scope="col">2</th><th scope="col">1</th></tr></thead><tbody><tr><td>Binary digit</td><td>1</td><td>0</td><td>1</td><td>0</td><td>1</td><td>1</td></tr><tr><td>Contribution</td><td>32</td><td>0</td><td>8</td><td>0</td><td>2</td><td>1</td></tr></tbody></table>
+<p><strong>101011<sub>2</sub> = 32 + 8 + 2 + 1 = 43<sub>10</sub>.</strong></p>
+<p>Start at the right with 2<sup>0</sup> = 1. Leading zeros do not change the value: 00101011<sub>2</sub> represents the same number.</p>
+</section><section><h2>5. Decimal to Binary</h2>
+<h3>Build from Powers of Two</h3>
+<p>For 43, start with the largest power of two no greater than 43: 32. Subtract it, leaving 11. Choose 8 next, leaving 3; then 2 and 1. Thus 43 = 32 + 8 + 2 + 1. Write a 1 in those places and a 0 in the skipped places: <strong>101011<sub>2</sub></strong>.</p>
+<h3>Or Divide Repeatedly by Two</h3>
+<p>Divide the whole number by 2, record the remainder, then divide the quotient again. Stop when the quotient becomes 0.</p>
+<table><thead><tr><th scope="col">Division</th><th scope="col">Whole-number quotient</th><th scope="col">Remainder</th></tr></thead><tbody><tr><td>43 ÷ 2</td><td>21</td><td>1</td></tr><tr><td>21 ÷ 2</td><td>10</td><td>1</td></tr><tr><td>10 ÷ 2</td><td>5</td><td>0</td></tr><tr><td>5 ÷ 2</td><td>2</td><td>1</td></tr><tr><td>2 ÷ 2</td><td>1</td><td>0</td></tr><tr><td>1 ÷ 2</td><td>0</td><td>1</td></tr></tbody></table>
+<p>Read the remainders <strong>from bottom to top</strong>: 101011. The first remainder belongs in the ones place because dividing by 2 removes groups of two and leaves either zero or one. Later remainders belong in successively larger places. Zero itself is written as 0.</p>
+<p>Both methods should give the same result. Convert back to decimal to check your work.</p>
+</section><section><h2>6. Binary Addition</h2>
+<p>The basic rules are 0 + 0 = 0, 0 + 1 = 1, 1 + 0 = 1, and 1 + 1 = 10<sub>2</sub>: write 0 and carry 1. If two 1s and a carried 1 meet, their sum is 11<sub>2</sub>: write 1 and carry 1.</p>
+<p>For example, 110<sub>2</sub> + 101<sub>2</sub> = 1011<sub>2</sub>. The ones column gives 1, the twos column gives 1, and the fours column gives 0 with a carry into the eights column. Check: 6 + 5 = 11 in decimal.</p>
+</section><section><h2>7. A Touch of Octal and Hexadecimal</h2>
+<table><thead><tr><th scope="col">System</th><th scope="col">Base</th><th scope="col">Digits</th><th scope="col">First four whole-number place values, right to left</th></tr></thead><tbody><tr><td>Binary</td><td>2</td><td>0–1</td><td>1, 2, 4, 8</td></tr><tr><td>Octal</td><td>8</td><td>0–7</td><td>1, 8, 64, 512</td></tr><tr><td>Decimal</td><td>10</td><td>0–9</td><td>1, 10, 100, 1,000</td></tr><tr><td>Hexadecimal</td><td>16</td><td>0–9, A–F</td><td>1, 16, 256, 4,096</td></tr></tbody></table>
+<p>In hexadecimal, A = 10, B = 11, C = 12, D = 13, E = 14, and F = 15. One digit can therefore represent any value from 0 through 15.</p>
+<p><strong>53<sub>8</sub> = 5 × 8 + 3 = 43<sub>10</sub>.</strong><br>
+<strong>2B<sub>16</sub> = 2 × 16 + 11 = 43<sub>10</sub>.</strong></p>
+<p>These are the same quantity as 101011<sub>2</sub>. Since 8 = 2³ and 16 = 2⁴, octal and hex give compact ways to write binary: one octal digit corresponds to three bits; one hex digit corresponds to four.</p>
+<p>Group bits <strong>from the right</strong>, adding leading zeros if needed:</p>
+<ul><li>101011<sub>2</sub> → 101 011 → 5 3 → 53<sub>8</sub>.</li><li>101011<sub>2</sub> → 0010 1011 → 2 B → 2B<sub>16</sub>.</li></ul>
+<p>Each group is evaluated with binary place values. For example, 1011<sub>2</sub> = 8 + 2 + 1 = 11<sub>10</sub>, written B in hex. You do not need to memorize a new conversion algorithm.</p>
+<p><strong>Check yourself:</strong> why is 28 not a valid octal numeral? What quantity does 10 represent in bases 2, 8, 10, and 16?</p>
+</section><section><h2>8. Bits, Bytes, and Color</h2>
+<p>Eight bits make one <strong>byte</strong>. Eight bits have 2⁸ = 256 possible patterns. Interpreted as an unsigned whole number, they represent values from 0 through 255. The largest is 11111111<sub>2</sub> = FF<sub>16</sub> = 255<sub>10</sub>.</p>
+<p>This connects to the 0–255 color-channel values we have used in Processing. In the familiar web color notation <code>#RRGGBB</code>, each pair of hex digits represents one channel. For example, <code>#FF8000</code> means red 255, green 128, blue 0.</p>
+<p>A bit pattern needs an interpretation: it might represent a number, part of a color, or something else. Eight bits do not always mean an unsigned integer.</p>
+<p><a href="../assignments/nonprogrammingassignment1.html">Practice: Number Systems</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 7: Functions">
+  <title>CS1 – Programming Assignment 7: Functions</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 7: Functions</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Trace a Call</h2><p>Predict all three printed values before running this complete sketch. Draw a memory diagram showing <code>a</code> in <code>setup()</code> and <code>n</code> in <code>addThree()</code> just before the return. Then explain how <code>b</code> gets its value.</p><pre><code>int addThree(int n) {
+  n = n + 3;
+  println(n);
+  return n;
+}
+
+void setup() {
+  int a = 4;
+  int b = addThree(a);
+  println(a);
+  println(b);
+}</code></pre>
+<h2>2. Write and Test a Calculation</h2><p>Write <code>float rectangleArea(float w, float h)</code>. Return the area; do not print inside the function. Call it from <code>setup()</code> with at least three pairs of nonnegative dimensions, including a zero dimension. Print the results in the caller and compare them with calculations on paper.</p>
+<p>In comments, identify the function's return type, name, formal parameters, and body. Label the actual parameters in one call.</p>
+<h2>3. Repair a Function</h2><p>This function should return the larger integer, including when the inputs are equal. Explain what is missing, then repair it and test three cases: first input larger, second larger, and equal.</p><pre><code>int chooseLarger(int a, int b) {
+  if (a &gt; b) {
+    return a;
+  }
+}</code></pre>
+<h2>4. The Scared Square</h2>
+<p>Draw a square that moves away when the mouse gets too close. It should move in small steps and stay completely inside the canvas. You decide how close is too close and how the square moves away.</p>
+<p>Organize your sketch using functions with clear jobs. Include a function that takes parameters and a function that returns a Boolean value.</p>
+<p><strong>Hint:</strong> calculate the distance between the mouse pointer and the <strong>center</strong> of the square. Processing’s <code>dist(x1, y1, x2, y2)</code> function may help. Remember that <code>rect()</code> uses the upper-left corner by default.</p>
+<h2>Optional: Refactor an Earlier Sketch</h2><p>Choose an earlier sketch and replace repeated code with calls to a function that takes parameters. Keep its behavior the same and compare before and after.</p>
+<h2>Submission</h2><p>Include your name, predictions, tests, and memory diagram. Save each task in its own sketch folder; put all sketch folders and the diagram image in one assignment folder and submit it as a ZIP through Brightspace. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson8.html">Back to Lesson 8</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

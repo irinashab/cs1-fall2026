@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Number Systems: Written Practice">
+  <title>CS1 – Number Systems: Written Practice</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Number Systems: Written Practice</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Place Value and Base</h2>
+<ol><li>Expand 604<sub>10</sub> as digits multiplied by powers of ten. Why does the zero matter?</li><li>Explain what the base tells you about allowed digits and place values.</li><li>Write the decimal value of 10<sub>2</sub>, 10<sub>8</sub>, and 10<sub>16</sub>.</li></ol>
+<h2>2. Binary to Decimal</h2><p>Convert 10111<sub>2</sub>, 10000001<sub>2</sub>, and 11011<sub>2</sub>. Show the place-value expansion.</p>
+<h2>3. Decimal to Binary</h2><p>Convert 26, 12, and 53 to binary. Use repeated division for at least one and powers of two for at least one. Show your work and check by converting back.</p>
+<h2>4. Count and Add</h2><ol><li>Add 1 to 10<sub>2</sub>, then keep adding 1 until you reach 1111<sub>2</sub>. Write the sequence.</li><li>Add 110<sub>2</sub> and 111<sub>2</sub>. Show the carries and check in decimal.</li><li>What happens when you add 1 to 1111<sub>2</sub>?</li><li>What is the largest unsigned value you can write with six bits? How many different patterns are possible?</li></ol>
+<h2>5. A Little Octal and Hex</h2><ol><li>Convert 17<sub>8</sub> and 3A<sub>16</sub> to decimal using place values.</li><li>Write 11010110<sub>2</sub> in octal and hexadecimal by grouping bits. Show the groups.</li><li>Convert 2F<sub>16</sub> to binary, using four bits per hex digit.</li><li>Which are invalid numerals, and why: 102<sub>2</sub>, 78<sub>8</sub>, 1G<sub>16</sub>?</li></ol>
+<h2>Submission</h2><p>This is a written exercise, not a programming assignment. Submit one readable PDF through Brightspace. Handwritten work is welcome if it is clearly scanned or photographed and saved as a PDF. Include your name and show the reasoning, not only the answers.</p>
+<p><a href="../lessons/lesson7.html">Back to Lesson 7</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

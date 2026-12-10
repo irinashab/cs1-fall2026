@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 8: Functions">
+  <title>CS1 – Lesson 8: Functions</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 8: Functions</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    
+    <p>You have used variables to store state, conditionals to make decisions, and loops to repeat work. Functions let you organize that work into named pieces that you can call when needed.</p><p>In this lesson, you will define functions, pass information through formal parameters, return results, and reorganize an existing sketch. The exercises are on the separate assignment page.</p>
+
+<h2 id="definitions">1. What is a function?</h2><p>A function is a named block of code that performs a task. It can receive input through formal parameters and may return a value. Some functions draw, print, or change state instead of returning a result. We will use Processing’s term <strong>function</strong>. In Java, functions defined in classes are called <strong>methods</strong>; we will use that term when we work with classes.</p><p>You already know functions:</p><table><thead><tr><th scope="col">Example</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>ellipse(100, 100, 30, 30)</td><td>Draws a shape.</td></tr><tr><td>println(42)</td><td>Prints to the console.</td></tr><tr><td>random(10)</td><td>Returns a random floating-point value from 0 up to, but not including, 10.</td></tr><tr><td>setup() and draw()</td><td>Functions that Processing calls as the sketch runs.</td></tr></tbody></table><p>There are two reasons to define your own functions:</p><ul><li><strong>Modularity:</strong> divide a program into tasks that can be understood and tested separately.</li><li><strong>Reusability:</strong> express a behavior once, then call it with different inputs instead of copying its code.</li></ul><p>A loop repeats work. A function names a task. They can be used together.</p>
+<h2>2. Definition and call are different</h2><p>This is a complete sketch:</p><pre><code>void setup() {
+  println(&quot;Before&quot;);
+  printMessage();
+  println(&quot;After&quot;);
+}
+
+void printMessage() {
+  println(&quot;Inside the function&quot;);
+}</code></pre><p><strong>Predict:</strong> In what order are the three messages printed?</p><details><summary>Check your reasoning</summary><p>Before → Inside the function → After. Execution reaches the call, runs printMessage(), then continues with the statement after the call.</p></details><p><code>void printMessage() { ... }</code> is a <strong>function definition</strong>: it specifies the function’s name, return type, parameters, and the statements it runs. <code>printMessage();</code> is a call. Writing a definition does not run it. Processing calls <code>setup()</code>, <code>draw()</code>, and event functions at the appropriate times; you decide where to call your own functions.</p><p>Define your functions outside <code>setup()</code>, <code>draw()</code>, and other function bodies. A definition can appear below the code that calls it. Its position on the page does not determine when it runs.</p>
+<h2>3. Parts of a Function Definition and Its Signature</h2><pre><code>returnType functionName(formalParameterType formalParameterName, ...) {
+  // body
+}</code></pre><p>This shows the structure; replace the placeholders with actual types and names. For example:</p><pre><code>void drawEye(float x, float y, float diameter) {
+  fill(255);
+  ellipse(x, y, diameter, diameter);
+  fill(0);
+  ellipse(x + diameter * 0.15, y,
+          diameter * 0.35, diameter * 0.35);
+}</code></pre><table><thead><tr><th scope="col">Part</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td>void</td><td>The function does not return a value.</td></tr><tr><td>drawEye</td><td>The function name.</td></tr><tr><td>float x, float y, float diameter</td><td>Three formal parameters, each with a type and name.</td></tr><tr><td>Statements between braces</td><td>The function body.</td></tr></tbody></table><p>The first line specifies the return type, function name, and formal parameters. The <strong>signature</strong> identifies a function by its name and parameter types, in order: <code>drawEye(float, float, float)</code>. It does not include the return type or formal parameter names. See <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/methods.html">Java’s method definition reference</a>.</p>
+<h2 id="parameters">4. Formal parameters receive the actual parameters from a call</h2><p><strong>Formal parameters</strong> are the variables declared in the parentheses of the function definition. <strong>Actual parameters</strong>, also called <strong>arguments</strong>, are the values or expressions supplied in a call. Each call gives the formal parameters their values in the order listed.</p><pre><code>// Definition: x, y, and diameter are formal parameters.
+void drawEye(float x, float y, float diameter) {
+  fill(255);
+  ellipse(x, y, diameter, diameter);
+  fill(0);
+  ellipse(x + diameter * 0.15, y,
+          diameter * 0.35, diameter * 0.35);
+}
+
+void setup() {
+  size(400, 300);
+  background(200);
+  drawEye(120, 140, 80);
+  drawEye(250, 140, 50);
+}</code></pre><p>At the first call, the formal parameter values are <code>x = 120</code>, <code>y = 140</code>, and <code>diameter = 80</code>. The second call has its own formal parameter values: 250, 140, and 50. All positions and sizes inside the function are derived from those formal parameters, so calls to the same function draw both eyes.</p><p>Actual parameters are matched by position. Supply the right number in the intended order and with compatible types. An integer can be supplied to a float formal parameter through an automatic widening conversion; a float cannot generally be supplied to an int formal parameter without an explicit conversion. See <a href="https://docs.oracle.com/javase/tutorial/java/javaOO/arguments.html">Java’s formal parameter and actual parameter reference</a>.</p><p>An actual parameter can be a literal, a variable, or an expression. These are example calls, assuming the referenced variables exist:</p><pre><code>drawEye(120, 140, 80);
+drawEye(mouseX, mouseY, 40);
+drawEye(width / 2, height / 2, 20 + 30);</code></pre><p><strong>Predict:</strong> What would <code>drawEye(80, 120, 140)</code> change compared with the first call? The types still match, but the meaning of each actual parameter changes because its position changes.</p><p>The eye function also changes the current fill color. Drawing settings such as fill persist after a function returns. Set the styles your drawing needs; a function call does not automatically restore them.</p>
+<h2>5. Parameters Are Local Variables</h2>
+<p>Each time a function runs, it has its own parameters and local variables. Their names are available only inside that function’s scope; they do not become variables in the function that called it.</p>
+<p>In the example below, <code>a</code> is a variable in <code>setup()</code>, and <code>n</code> is a parameter in <code>changeIt()</code>. Calling <code>changeIt(a)</code> copies the number stored in <code>a</code> into <code>n</code>. These are two separate variables. Changing <code>n</code> changes only its own value; <code>a</code> stays 5.</p><pre><code>void setup() {
+  int a = 5;
+  changeIt(a);
+  println(a);
+}
+
+void changeIt(int n) {
+  n = 999;
+  println(n);
+}</code></pre><p>Use a <strong>memory diagram</strong> with separate boxes for the caller’s variable <code>a</code> and the function’s parameter <code>n</code>. Predict the output before expanding the explanation.</p><details><summary>Check your reasoning</summary><figure style="margin:1.5rem 0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 205" role="img" aria-labelledby="copy-title copy-desc" style="width:100%;max-width:700px;height:auto"><title id="copy-title">Separate variable boxes during a function call</title><desc id="copy-desc">After n equals 999, setup's local a still contains 5. The active changeIt call has a separate parameter n containing 999.</desc><g font-family="Arial, sans-serif" fill="#172b3a"><text x="20" y="25" font-size="18">After n = 999;</text><rect x="20" y="45" width="240" height="145" fill="none" stroke="#526878" stroke-width="2"/><text x="38" y="73" font-size="18">setup() — paused at call</text><text x="75" y="105" font-size="18">a</text><rect x="55" y="115" width="60" height="55" fill="none" stroke="#172b3a" stroke-width="2"/><text x="85" y="151" font-size="26" text-anchor="middle">5</text><rect x="300" y="45" width="270" height="145" fill="none" stroke="#526878" stroke-width="2"/><text x="318" y="73" font-size="18">changeIt() — active call</text><text x="355" y="105" font-size="18">n</text><rect x="335" y="115" width="95" height="55" fill="none" stroke="#172b3a" stroke-width="2"/><text x="382" y="151" font-size="26" text-anchor="middle">999</text></g></svg><figcaption>At entry, n received a copy of 5. Changing that copy leaves a unchanged. When changeIt() finishes, setup() resumes after the call.</figcaption></figure><p>The output is 999, then 5. Changing n changes the local copy. When another call begins, its parameters receive the values supplied in that new call. Local variables are initialized when their declarations run.</p></details><p>The caller cannot use a name local to the called function. A function can access global variables, but a parameterized function should use its formal parameters for the information it receives.</p><p>For example, a function with a formal parameter named <code>x</code> will not respond properly to different actual parameters for x if its calculation ignores x and always reads a global <code>sqX</code>.</p>
+
+<h2 id="returns">6. A return value gives information back</h2><p>A return value lets the caller use a result in an assignment, expression, or condition.</p><pre><code>int bigger(int a, int b) {
+  if (a &gt; b) {
+    return a;
+  } else {
+    return b;
+  }
+}
+
+void setup() {
+  int result = bigger(7, 12);
+  println(result);
+  println(bigger(20, 4) + 1);
+}</code></pre><p>The output is 12, then 21. The call <code>bigger(7, 12)</code> produces the value 12, which is stored in <code>result</code>.</p><p><code>return</code> ends the current function call immediately and sends a value back when one is specified. A value-returning function must return a compatible value on every path that completes normally. A <code>void</code> function can use a bare <code>return;</code> to finish early, but cannot return a value.</p>
+<h3>Printing is different from returning</h3><pre><code>void printDouble(int n) {
+  println(n * 2);
+}
+
+int doubleValue(int n) {
+  return n * 2;
+}</code></pre><p><code>printDouble(6);</code> prints 12. <code>int result = doubleValue(6);</code> stores 12 without printing it. You cannot assign the result of <code>printDouble(6)</code> to an int: its return type is void.</p><p>Returning a value does not automatically update the variable used as an actual parameter:</p><pre><code>int a = 5;
+doubleValue(a);      // Calculates 10, but the result is discarded.
+a = doubleValue(a);  // Stores the returned 10 in a.</code></pre><p>This fragment belongs inside a function where doubleValue() is available.</p>
+
+<h2>7. Boolean functions separate checking from acting</h2><p>This function answers a question about its inputs:</p><pre><code>boolean isWithin(float value, float target, float radius) {
+  return abs(value - target) &lt; radius;
+}</code></pre><p>The radius is assumed to be nonnegative. The strict comparison means a distance exactly equal to the radius is outside. The function returns a boolean; it does not move or draw anything.</p><p>Place these calls inside setup() to test it:</p><pre><code>println(isWithin(100, 110, 20)); // true: distance 10
+println(isWithin(100, 130, 20)); // false: distance 30
+println(isWithin(100, 120, 20)); // false: distance exactly 20</code></pre><p>The caller can decide what to do with the answer:</p><pre><code>if (isWithin(mouseX, 200, 20)) {
+  background(0);
+} else {
+  background(255);
+}</code></pre><p>This drawing fragment can go inside <code>draw()</code>; define <code>isWithin()</code> outside it. The same boolean function can be used elsewhere without forcing the caller to change the background. Separating a check from an action also makes the check easier to test.</p>
+<h2 id="organization">8. Functions, loops, and frames</h2><p>A loop can call a function repeatedly. This complete sketch calls the same drawing function five times to draw a row of eyes:</p><pre><code>void setup() {
+  size(500, 250);
+  background(200);
+
+  for (int i = 0; i &lt; 5; i++) {
+    drawEye(50 + i * 90, 125, 50);
+  }
+}
+
+void drawEye(float x, float y, float diameter) {
+  fill(255);
+  ellipse(x, y, diameter, diameter);
+  fill(0);
+  ellipse(x + diameter * 0.15, y,
+          diameter * 0.35, diameter * 0.35);
+}</code></pre><p>Each call completes before the loop continues. If that loop were inside draw(), all five calls would complete during each frame. Calling a function does not create a new frame.</p><p>A function can contain a loop or call another function. Divide the work into tasks whose names communicate their purpose.</p><p>Changing duplicated code into function calls while preserving its behavior is <strong>refactoring</strong>. Test the original behavior before and after the change.</p>
+<h2>Check Your Understanding</h2><ul><li>Who calls <code>draw()</code>? Who calls <code>drawEye()</code> in the example?</li><li>What belongs in a definition, and what belongs in a call?</li><li>Which values do the parameters receive, and in what order?</li><li>How is printing a result different from returning it?</li><li>Why does changing an integer parameter leave the caller's variable unchanged?</li></ul><p><a href="../assignments/progassignment7.html">Programming Assignment 7: Functions</a></p>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>
