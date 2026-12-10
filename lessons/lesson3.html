@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 3: Memory, Logic, and Events">
+  <title>CS1 – Lesson 3: Memory, Logic, and Events</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 3: Memory, Logic, and Events</h1>
+  </header>
+
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+
+  <main><section><h2>What Does the Program Remember?</h2>
+<p>A sketch needs to remember information, ask questions, and respond at the right moment. Today we will connect those ideas before adding images and sound.</p></section>
+<section><h2>1. Scope: Where a Name Can Be Used</h2>
+<p>A variable declared outside the functions is <strong>global</strong>: the sketch's functions can use it, and its value can persist between calls. A variable declared inside a function or block is <strong>local</strong>: its name can be used only within that scope, after its declaration.</p>
+<pre><code>int count = 0;
+
+void setup() {
+  int step = 2;
+  count = count + step;
+  println(count);
+}
+
+void draw() {
+  background(240);
+  // println(step); // Would be an error: step is local to setup().
+}</code></pre>
+<p><strong>Predict:</strong> what does this print? Why can <code>setup()</code> change <code>count</code>, while <code>draw()</code> cannot use <code>step</code>?</p>
+<p>Scope and lifetime are related but different: scope tells us where a name is available; lifetime tells us how long its storage exists. A local initialization in <code>draw()</code> runs again on every call. If a value must survive from frame to frame, declaring and initializing it inside <code>draw()</code> will not do that.</p>
+<p><strong>Watch for shadowing:</strong> writing <code>int count = 0;</code> inside <code>draw()</code> declares a new local variable with the same name. It hides the global <code>count</code> there. Writing <code>count = 0;</code> assigns to the existing variable instead.</p></section>
+<section><h2>2. Memory Diagrams: Draw What the Program Remembers</h2>
+<p>A <strong>memory diagram</strong> is a simple drawing of the variables a program is using and their current values. For the integer variables below, draw one labeled box per variable and put its value inside. These boxes help us trace the program; they are not a picture of the computer’s physical memory. Group local variables inside an outline labeled with their function call.</p>
+<pre><code>void setup() {
+  int a = 4;
+  int b = a;
+  a = a + 3;
+  println(a, b);
+}</code></pre><figure style="margin:1.5rem 0; overflow-x:auto;">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 900 260" role="img" aria-labelledby="memory-title memory-desc" style="display:block;width:100%;min-width:580px;max-width:1000px;height:auto;">
+<title id="memory-title">Memory diagrams after three statements</title>
+<desc id="memory-desc">After int a equals 4, the setup call contains a with value 4. After int b equals a, separate boxes a and b each contain 4. After a equals a plus 3, a contains 7 and b still contains 4.</desc>
+<g transform="translate(0,0)" font-family="Arial, sans-serif" fill="#172b3a"><text x="10" y="28" font-size="19">After int a = 4;</text><rect x="10" y="50" width="270" height="175" rx="8" fill="#f2f6fa" stroke="#60788a" stroke-width="2"/><text x="27" y="78" font-size="16">setup() call</text><text x="75" y="115" font-size="20" text-anchor="middle">a</text><rect x="40" y="127" width="70" height="62" fill="white" stroke="#243f54" stroke-width="2"/><text x="75" y="167" text-anchor="middle" font-size="28">4</text></g><g transform="translate(310,0)" font-family="Arial, sans-serif" fill="#172b3a"><text x="10" y="28" font-size="19">After int b = a;</text><rect x="10" y="50" width="270" height="175" rx="8" fill="#f2f6fa" stroke="#60788a" stroke-width="2"/><text x="27" y="78" font-size="16">setup() call</text><text x="75" y="115" font-size="20" text-anchor="middle">a</text><rect x="40" y="127" width="70" height="62" fill="white" stroke="#243f54" stroke-width="2"/><text x="75" y="167" text-anchor="middle" font-size="28">4</text><text x="190" y="115" font-size="20" text-anchor="middle">b</text><rect x="155" y="127" width="70" height="62" fill="white" stroke="#243f54" stroke-width="2"/><text x="190" y="167" text-anchor="middle" font-size="28">4</text></g><g transform="translate(620,0)" font-family="Arial, sans-serif" fill="#172b3a"><text x="10" y="28" font-size="19">After a = a + 3;</text><rect x="10" y="50" width="270" height="175" rx="8" fill="#f2f6fa" stroke="#60788a" stroke-width="2"/><text x="27" y="78" font-size="16">setup() call</text><text x="75" y="115" font-size="20" text-anchor="middle">a</text><rect x="40" y="127" width="70" height="62" fill="white" stroke="#243f54" stroke-width="2"/><text x="75" y="167" text-anchor="middle" font-size="28">7</text><text x="190" y="115" font-size="20" text-anchor="middle">b</text><rect x="155" y="127" width="70" height="62" fill="white" stroke="#243f54" stroke-width="2"/><text x="190" y="167" text-anchor="middle" font-size="28">4</text></g></svg><figcaption>Each drawing is a snapshot after one statement. Assignment changes the value in a box; it does not link two boxes together.</figcaption></figure>
+<p>These are two separate integer variables. <code>b = a</code> copies a value; it does not connect the two boxes. Later changing <code>a</code> does not change <code>b</code>.</p>
+<p><strong>Your turn:</strong> add <code>b = b + a;</code> before the print statement. Draw the new boxes and predict the output. Then run it. For the scope example above, draw a global box for <code>count</code> and a local box for <code>step</code> during <code>setup()</code>. After that call ends, the global value remains; the local variable does not.</p></section>
+<section><h2>3. Combine True-or-False Questions</h2>
+<p>A comparison produces a Boolean value. Logical operators combine or reverse those values. Let <code>A</code> and <code>B</code> stand for any two Boolean expressions.</p>
+<table><thead><tr><th scope="col">A</th><th scope="col">B</th><th scope="col">A &amp;&amp; B (AND)</th><th scope="col">A || B (OR)</th></tr></thead><tbody><tr><td>false</td><td>false</td><td>false</td><td>false</td></tr><tr><td>false</td><td>true</td><td>false</td><td>true</td></tr><tr><td>true</td><td>false</td><td>false</td><td>true</td></tr><tr><td>true</td><td>true</td><td>true</td><td>true</td></tr></tbody></table><table><thead><tr><th scope="col">A</th><th scope="col">!A (NOT)</th></tr></thead><tbody><tr><td>false</td><td>true</td></tr><tr><td>true</td><td>false</td></tr></tbody></table>
+<p>AND needs both conditions to be true. OR needs at least one. NOT reverses the result. Parentheses make groups clear.</p>
+<p>A rectangle drawn with <code>rect(100, 120, 160, 60)</code> occupies x positions from 100 to 260 and y positions from 120 to 180. To test whether a point is inside, check both ranges:</p>
+<pre><code>mouseX &gt;= 100 &amp;&amp; mouseX &lt; 260 &amp;&amp;
+mouseY &gt;= 120 &amp;&amp; mouseY &lt; 180</code></pre>
+<p>This is a condition fragment, not a complete sketch. Here we include the left and top boundaries and exclude the right and bottom boundaries, so adjacent regions can avoid sharing a boundary.</p>
+<p><strong>Test on paper:</strong> evaluate all four comparisons for (150, 140), (300, 140), (150, 200), and (260, 140). Would replacing every AND with OR correctly detect the rectangle? Find a point that shows why.</p>
+<p>With <code>inside</code> representing that result, <code>mousePressed &amp;&amp; inside</code> means “the mouse button is held AND the pointer is inside.” <code>!inside</code> means outside. Both inputs are checked each time execution reaches the condition.</p></section>
+<section><h2>4. A Held Button Is Different from a New Press</h2>
+<p>Processing supplies both a Boolean variable and an event function with the name <code>mousePressed</code>. Their roles are different:</p>
+<table><thead><tr><th scope="col">Form</th><th scope="col">Meaning</th></tr></thead><tbody><tr><td><code>mousePressed</code></td><td>A built-in Boolean variable: true while a mouse button is held.</td></tr><tr><td><code>void mousePressed() { ... }</code></td><td>An event function you define: Processing calls it once when a new mouse press occurs.</td></tr></tbody></table>
+<h3>Who Calls These Functions?</h3>
+<p>You write the function definitions; Processing runs them for you. It runs <code>setup()</code> once when the sketch starts and <code>draw()</code> repeatedly. It calls <code>mousePressed()</code> when a mouse button is pressed and <code>keyPressed()</code> when a key is pressed.</p>
+<p>Functions such as <code>mousePressed()</code> and <code>keyPressed()</code> are called <strong>event handlers</strong>. Processing watches for mouse and keyboard events and calls the matching handler if you have defined it. Write each handler outside <code>setup()</code> and <code>draw()</code>. You do not need to add a call to it anywhere.</p>
+<p><code>void</code> means the function does not return a value. The empty parentheses mean it takes no parameters.</p>
+<h3>A Boolean Is Already True or False</h3>
+<p>The built-in variable <code>mousePressed</code> stores a Boolean value. These two conditions mean the same thing:</p>
+<pre><code>if (mousePressed) {
+  // Runs while a mouse button is held down.
+}
+
+if (mousePressed == true) {
+  // The same condition, written more explicitly.
+}</code></pre>
+<p>An <code>if</code> statement already asks whether its condition is true, so the extra comparison is unnecessary. We usually write the shorter form. Similarly, <code>if (!mousePressed)</code> means the same as <code>if (mousePressed == false)</code>: no mouse button is held down. This applies to your own Boolean variables too: <code>if (isOn)</code> means <code>if (isOn == true)</code>.</p>
+<p>Run this complete example. Press and hold the mouse; release and press again. Then press a key.</p>
+<pre><code>void setup() {
+  size(500, 400);
+}
+
+void draw() {
+  background(240);
+  if (mousePressed) {
+    fill(0);
+  } else {
+    fill(255);
+  }
+  rect(100, 120, 160, 60);
+}
+
+void mousePressed() {
+  println(&quot;New mouse press at&quot;, mouseX, mouseY);
+}
+
+void keyPressed() {
+  println(&quot;Key pressed:&quot;, key);
+}</code></pre>
+<p>The rectangle stays dark while the mouse is held and turns white on release. The event message prints when the press begins. In <code>keyPressed()</code>, <code>key</code> contains the pressed character; for example, <code>if (key == 'r')</code> checks the lowercase r key. Holding a key may produce repeated key events through your operating system, so use a brief tap while testing.</p></section>
+<section><h2>5. A Button—or a Switch?</h2>
+<p>This sketch makes a working momentary button. Run it and investigate how it behaves.</p><pre><code>boolean isOn = false;
+
+void setup() {
+  size(500, 400);
+}
+
+void draw() {
+  background(240);
+  if (mousePressed &amp;&amp; mouseX &gt;= 100 &amp;&amp; mouseX &lt; 260 &amp;&amp;
+      mouseY &gt;= 120 &amp;&amp; mouseY &lt; 180) {
+    isOn = true;
+  } else {
+    isOn = false;
+  }
+
+  if (isOn) {
+    fill(255, 200, 0);
+  } else {
+    fill(80);
+  }
+  rect(100, 120, 160, 60);
+}</code></pre>
+<p>Press inside the rectangle and keep the mouse button held down. Move the pointer outside the rectangle. What happens? Move back inside, then release.</p>
+<p>The effect lasts only while the mouse is held inside the region. Every frame, the condition sets <code>isOn</code> to true or false. Declaring it globally allows it to remember a value, but this <code>if–else</code> overwrites that value on every frame.</p>
+<p><strong>The switch challenge:</strong> one press should turn it on, releasing should leave it on, and another press should turn it off. Which statements currently prevent it from remembering the previous choice? Which event function could help?</p>
+<details><summary>After your first attempt: what if you toggle inside draw()?</summary>
+<p>You may try replacing the assignments with <code>isOn = !isOn;</code>. NOT reverses the Boolean value. If this runs inside <code>draw()</code> whenever the mouse is held inside the rectangle, it reverses the value on every qualifying frame—not once per press. Adding coordinate checks limits where the action happens, not how often. A switch needs one change per new press.</p>
+<p>Trace four held frames starting from false: true, false, true, false. What determines the value left behind when you release?</p>
+</details></section>
+<section><h2>Try It: A Button and a Switch</h2>
+<p><a href="../assignments/progassignment3.html">Programming Assignment 3</a> asks you to make those two behaviors yourself. Keep the drawings simple so you can focus on how they respond.</p>
+<p>Next: <a href="lesson4.html">Lesson 4: Images, Sound, and Choices</a>. Use these controls to open doors—or invent a different experience.</p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p></main>
+
+  <footer><p>CS1 · Processing Java mode</p></footer>
+
+
+
+</body>
+</html>

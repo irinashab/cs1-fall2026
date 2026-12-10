@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="CS1 lesson on variables, changing state, and conditionals in Processing">
+  <meta name="description" content="Lesson 2: Variables and Conditionals">
   <title>CS1 – Lesson 2: Variables and Conditionals</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
@@ -13,9 +13,10 @@
     <h1>Lesson 2: Variables and Conditionals</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
     <section>
       <h2>Big idea</h2>
 
@@ -193,9 +194,14 @@ void draw() {
     <section>
       <h2>5. Where should the variable be declared?</h2>
 
-      <p>Compare the previous sketch with this one:</p>
+      <p>Replace the previous sketch with this version:</p>
 
-      <pre><code>void draw() {
+      <pre><code>void setup() {
+  size(600, 300);
+}
+
+void draw() {
+  background(255);
   int x = 50;
   ellipse(x, height / 2, 50, 50);
   x = x + 2;
@@ -213,7 +219,7 @@ void draw() {
         </li>
         <li>
           A variable declared <strong>inside</strong> a function is local. It can be used
-          only inside that function and is created again each time the function runs.
+          only within its scope (the block where it is declared). Here, its initialization runs again on every call to <code>draw()</code>.
         </li>
       </ul>
 
@@ -296,7 +302,7 @@ x &gt;= width - 25</code></pre>
 
       <p>
         Be careful: <code>=</code> performs assignment, while <code>==</code> asks
-        whether two values are equal.
+        whether two numeric values are equal. Later, we will use <code>.equals()</code> to compare text.
       </p>
 
       <pre><code>x = 50;       // store 50 in x
@@ -356,15 +362,38 @@ x == 50       // ask: is x equal to 50?</code></pre>
       </blockquote>
     </section>
 
-    <section>
-      <h2>10. Putting it together: bouncing off an edge</h2>
+<section>
+<h2>More Than Two Choices</h2>
+<p>An <code>if–else if–else</code> chain checks conditions from top to bottom and runs the first matching branch. If none matches, it runs <code>else</code>.</p>
+<pre><code>void setup() {
+  int temperature = 18;
+  if (temperature &lt; 10) {
+    println(&quot;Cold&quot;);
+  } else if (temperature &lt; 25) {
+    println(&quot;Mild&quot;);
+  } else {
+    println(&quot;Hot&quot;);
+  }
+}</code></pre><p><strong>Predict:</strong> which message prints for 9, 10, 24, and 25? How would separate <code>if</code> statements behave differently?</p>
+<h3>A Decision Inside a Decision</h3>
+<p>A nested <code>if</code> asks a second question only after entering the first branch. This complete sketch draws a marker when the mouse is in the upper-left quarter:</p>
+<pre><code>void setup() {
+  size(400, 400);
+}
 
-      <p>
-        Let <code>x</code> store the circle’s position and <code>speed</code> store both
-        how fast it moves and in which direction it moves.
-      </p>
-
-      <pre><code>int x = 50;
+void draw() {
+  background(240);
+  if (mouseX &lt; width/2) {
+    if (mouseY &lt; height/2) {
+      ellipse(100, 100, 40, 40);
+    }
+  }
+}</code></pre><p>The inner condition runs only when the outer one is true. Each <code>else</code> belongs to its matching <code>if</code>; indentation helps you see the structure. The Boolean variable <code>mousePressed</code> is also a condition: <code>if (mousePressed)</code> checks whether a mouse button is held down.</p>
+</section>
+<section>
+<h2>10. Putting It Together: Teleport at the Edge</h2>
+<p>This sketch remembers a position, changes it each frame, and checks when the circle has left the canvas.</p>
+<pre><code>int x = 50;
 int speed = 3;
 
 void setup() {
@@ -377,16 +406,14 @@ void draw() {
 
   x = x + speed;
 
-  if (x &gt; width - 25) {
-    x = 0;
+  if (x &gt; width + 25) {
+    x = -25;
   }
 }</code></pre>
-
-      <p>
-        When the center of the circle reaches <code>width - 25</code>, the circle teleports to the starting
-        point. 
-      </p>
-    </section>
+<p>The circle has radius 25. Once its center passes <code>width + 25</code>, the whole circle is beyond the right edge. Resetting <code>x</code> to <code>-25</code> places it just outside the left edge, ready to enter again.</p>
+<p><strong>Predict, then try:</strong> what changes if you reset <code>x</code> to 0 instead? What happens if you remove the <code>if</code> statement?</p>
+<p>In Programming Assignment 2, your challenge is to replace teleportation with bouncing and add vertical motion.</p>
+</section>
 
     
         
@@ -422,46 +449,17 @@ void draw() {
       </ul>
     </section>
 
+<p>Ready to use these ideas? Go to <a href="../assignments/progassignment2.html">Programming Assignment 2</a>.</p>
+    
+  
     <p class="back-to-top">
-      <a href="#top">↑ Back to top</a>
-    </p>
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
 
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-  </script>
 </body>
 </html>

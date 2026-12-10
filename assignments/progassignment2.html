@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="CS1 Programming Assignment 2 on variables, conditionals, and changing state">
-  <title>CS1 – Programming Assignment 2</title>
+  <meta name="description" content="Programming Assignment 2: Variables, Decisions, and Motion">
+  <title>CS1 – Programming Assignment 2: Variables, Decisions, and Motion</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body id="top">
   <header>
-    <h1>Programming Assignment 2</h1>
+    <h1>Programming Assignment 2: Variables, Decisions, and Motion</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
     <section>
       <h2>Variables, Decisions, and Motion</h2>
 
@@ -40,7 +41,7 @@
 
   <p>
     Download and unzip the starter folder:
-    <a href="../code-examples/lesson3-code-examples.zip" download>
+    <a href="../code-examples/lesson2-starters.zip" download>
       Programming Assignment 2 starter files
     </a>.
   </p>
@@ -56,7 +57,7 @@
 
       <ol>
         <li>Create a folder named <code>yourNameProgrammingAssignment2</code>.</li>
-        <li>Save every sketch for this assignment inside that folder.</li>
+        <li>Save each sketch in its own subfolder inside that assignment folder. Keep the sketch folder and its main <code>.pde</code> file names identical.</li>
         <li>Give each sketch a descriptive name.</li>
         <li>Read each program aloud and predict its behavior before running it.</li>
       </ol>
@@ -102,7 +103,7 @@
         <li>Assign it a random integer from 0 through 100, inclusive.</li>
         <li>Print the score to the console.</li>
         <li>Use an <code>if–else if–else</code> chain to print the correct letter grade.</li>
-        <li>Run the sketch several times and verify that the reported grades are correct.</li>
+        <li>Temporarily replace the random score with test values: 0, 59, 60, 69, 70, 79, 80, 89, 90, and 100. Check each grade, then restore the random score before submitting.</li>
       </ol>
 
       <p>
@@ -144,7 +145,7 @@
       <ol>
         <li>Divide the canvas into four quadrants.</li>
         <li>Use nested <code>if</code> statements to determine which quadrant contains the mouse.</li>
-        <li>Highlight only that quadrant.</li>
+        <li>Highlight only that quadrant. Decide which quadrant includes the center lines; test the exact center as well as all four quadrants.</li>
         <li>Add comments explaining the purpose of each condition.</li>
       </ol>
 
@@ -224,46 +225,17 @@
       </ol>
     </section>
 
+<p>Follow the <a href="../resources/submission.html">file naming and submission guidelines</a>. Each sketch must stay in its own folder with its matching <code>.pde</code> file. Put multiple sketch folders inside one assignment folder, compress that parent folder as a ZIP, and upload it to Brightspace. Unzip a copy and run every sketch before submitting.</p><p><strong>Test the ball:</strong> watch all four edges and a corner; try different speeds and a different canvas size. Add a short comment naming one test and its result.</p>
+    
+  
     <p class="back-to-top">
-      <a href="#top">↑ Back to top</a>
-    </p>
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
 
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-  </script>
 </body>
 </html>

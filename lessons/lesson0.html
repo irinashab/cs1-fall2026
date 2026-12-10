@@ -4,66 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Course page description">
-  <title>CS1 – Lesson 0</title>
+  <meta name="description" content="Lesson 0: Welcome!">
+  <title>CS1 – Lesson 0: Welcome!</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
   <header>
     <h1>Lesson 0: Welcome!</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
-    <h2>What is Computer Science?</h2>
-
-  <p>
-    Computer science is a fascinating and multifaceted field that goes far beyond the tools and devices it employs.
-    As computer scientists Michael R. Fellows and Ian Parberry stated in an article for <em>Computing Research News</em>:
-  </p>
-
-  <blockquote>
-    <p>
-      “Computer Science is no more about computers than astronomy is about telescopes, biology is about microscopes,
-      or chemistry is about beakers and test tubes. Science is not about tools. It is about how we use them and what
-      we find out when we do.”
-    </p>
-    <cite>Michael R. Fellows and Ian Parberry, <em>Computing Research News</em></cite>
-  </blockquote>
-
-  <p>
-    So, what exactly is computer science? One useful definition comes from Professors Norman Gibbs and Allen Tucker.
-    According to them, computer science is the study of <strong>algorithms</strong>, including:
-  </p>
-
-  <ol>
-    <li>their formal and mathematical properties;</li>
-    <li>their realization in computer hardware;</li>
-    <li>their expression in programming languages;</li>
-    <li>their application to solving important problems.</li>
-  </ol>
-
-  <p>
-    To understand this definition, we first need to understand what an algorithm is.
-    <a href="https://www.merriam-webster.com/dictionary/algorithm" target="_blank" rel="noopener noreferrer">Merriam-Webster</a>
-    defines an algorithm as:
-  </p>
-
-  <blockquote>
-    <p>
-      "A procedure for solving a mathematical problem in a finite number of steps that frequently involves repetition of an operation;
-      broadly, a step-by-step method for accomplishing some task."
-    </p>
-    <cite>Merriam-Webster Dictionary</cite>
-  </blockquote>
-
-  <p>
-    In simpler terms, an algorithm is a finite, precise sequence of instructions for solving a problem or performing a task.
-    Algorithms aren’t just theoretical constructs—they are everywhere in our daily lives.
-    In this course, we’ll practice taking informal, everyday procedures and turning them into precise, executable instructions.
-  </p>
-
+    
+<h2>What is Computer Science?</h2>
+<p>Computer science studies how we represent information and solve problems using precise instructions. Programming gives us a way to express those instructions and test our ideas.</p>
+<p>An <strong>algorithm</strong> is a finite sequence of clear steps for solving a problem. This semester, you will turn ideas into programs, test what happens, and revise them.</p>
   <aside>
     <h3>Think–Pair–Share</h3>
     <p>
@@ -78,7 +34,7 @@
 
   <figure>
     <img src="../assets/images/cspyramid.png" alt="Picturing computer science as a six-layer pyramid" width="410" height="229">
-    <figcaption>We will talk about each level of this pyramid this semester.</figcaption>
+    <figcaption>Computing connects programming with algorithms, systems, and applications.</figcaption>
   </figure>
 
   <h2>Let's start coding!</h2>
@@ -147,6 +103,9 @@ ellipse(250, 200, 100, 100);</code></pre>
     the last two give its width and height.
   </p>
 
+<p>Positive <code>x</code> goes right; positive <code>y</code> goes down. Coordinates are measured in pixels. In the default drawing modes:</p>
+<ul><li><code>line(x1, y1, x2, y2)</code> connects two points.</li><li><code>rect(x, y, w, h)</code> uses the upper-left corner, width, and height.</li><li><code>ellipse(x, y, w, h)</code> uses the center, width, and height.</li></ul>
+<p>Statements run from top to bottom. A shape drawn later can cover one drawn earlier. End each statement with a semicolon; spelling and capitalization matter.</p>
   <p>Try each of these changes, running the sketch after every change:</p>
   <ol>
     <li>Change the size of the canvas.</li>
@@ -163,6 +122,7 @@ ellipse(250, 200, 100, 100);</code></pre>
   <h3 id="color">Color and Transparency</h3>
   <p>
     Functions such as <code>background()</code>, <code>stroke()</code>, and <code>fill()</code> control color.
+    With one number, a color runs from black (0) to white (255). With three numbers, the values set red, green, and blue, each from 0 to 255. <code>stroke()</code> sets outlines and <code>fill()</code> sets shape interiors; they affect shapes drawn afterward.
     A fourth color value controls transparency (the alpha value): <code>0</code> is completely transparent and
     <code>255</code> is completely opaque.
   </p>
@@ -202,28 +162,32 @@ ellipse(250, 200, 100, 100);</code></pre>
   This sketch explores
   Processing’s coordinate system.
 */</code></pre>
+<h3>Save, Stop, and Try Again</h3>
+<p>Save your sketch with a name such as <code>FirstDrawing</code>. Processing creates a folder with the same name and puts <code>FirstDrawing.pde</code> inside it. Keep the folder and file together. Use Stop to close a running sketch before trying a change.</p>
+<p>If the sketch will not run, read the error message and check the highlighted line and the line above it. Try one change at a time.</p>
+<p><strong>Check yourself:</strong> which numbers move a shape, and which resize it? What happens if you swap the order of two overlapping shapes?</p>
   <h3 id="examples-to-explore">Examples to Explore</h3>
   <p>
-    <a href="../code-examples/lesson1-code-examples.zip" download><strong>Download all Lesson 1 examples</strong></a>,
+    <a href="../code-examples/lesson0-examples.zip" download><strong>Download the Lesson 0 examples</strong></a>,
     unzip the file, and open each sketch by double-clicking its <code>.pde</code> file.
     Run the sketches, change some values, and read the comments carefully.
   </p>
 
   <ul>
     <li>
-      <a href="../code-examples/lesson1BasicShapes.zip" download><code>lesson1BasicShapes</code></a>:
+      <a href="../code-examples/lesson0BasicShapes.zip" download><code>lesson0BasicShapes</code></a>:
       coordinates, shapes, color, transparency, and the built-in <code>width</code> and <code>height</code> variables.
     </li>
     <li>
-      <a href="../code-examples/lesson1RectangleModes.zip" download><code>lesson1RectangleModes</code></a>:
+      <a href="../code-examples/lesson0RectangleModes.zip" download><code>lesson0RectangleModes</code></a>:
       compare <code>CORNER</code>, <code>CENTER</code>, and <code>CORNERS</code>.
     </li>
     <li>
-      <a href="../code-examples/lesson1EllipseModes.zip" download><code>lesson1EllipseModes</code></a>:
+      <a href="../code-examples/lesson0EllipseModes.zip" download><code>lesson0EllipseModes</code></a>:
       compare the different ways Processing interprets ellipse parameters.
     </li>
     <li>
-      <a href="../code-examples/lesson1EllipseInTheBox.zip" download><code>lesson1EllipseInTheBox</code></a>:
+      <a href="../code-examples/lesson0EllipseInTheBox.zip" download><code>lesson0EllipseInTheBox</code></a>:
       connect ellipse modes to their bounding boxes.
     </li>
   </ul>
@@ -231,44 +195,15 @@ ellipse(250, 200, 100, 100);</code></pre>
  <p><strong> Now go to <a href="../assignments/progassignment0.html">Programming Assignment 0.</a></strong></p>
   
 
+  
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
-
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-</script>
 
 </body>
 </html>

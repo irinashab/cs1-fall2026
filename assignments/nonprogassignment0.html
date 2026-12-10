@@ -4,28 +4,22 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Course page description">
-  <title>CS1 – Non-programming Assignment 0</title>
+  <meta name="description" content="Non-programming Assignment 0: Exploring Computing History">
+  <title>CS1 – Non-programming Assignment 0: Exploring Computing History</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
   <header>
-    <h1>Assignment 0 - Exploring the History of Computing</h1>
+    <h1>Non-programming Assignment 0: Exploring Computing History</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
   
-    <h2>Historical note</h2>
-      <p>
-        Today, we take computers for granted, but this was not always the case.
-        In fact, the word <em>computer</em> originally referred to a
-        <strong>person</strong>, not a machine. Before electronic computers
-        existed, human computers performed calculations by hand for astronomy,
-        navigation, engineering, and science.
-      </p>
-
+    <section><h2>Historical note</h2>
+<p>The word <em>computer</em> once described a person doing calculations. Computing grew through many people's efforts to represent information, automate work, and express instructions.</p>
       <p>
         Modern computing did not emerge from a single invention or a single
         inventor. It developed gradually as people found new ways to represent
@@ -212,44 +206,15 @@
         Neumann, and many others.
       </p>
     </section>
+  
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
-
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-</script>
 
 </body>
 </html>

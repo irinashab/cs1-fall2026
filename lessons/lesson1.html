@@ -4,36 +4,34 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Course page description">
+  <meta name="description" content="Lesson 1: More Sophisticated Shapes">
   <title>CS1 – Lesson 1: More Sophisticated Shapes</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
   <header>
     <h1>Lesson 1: More Sophisticated Shapes</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
    <h2 id="The_Flow_of_a_Program_2">The Flow of a Program</h2>
 
   <p>When writing a program, some tasks need to happen once, while others repeat continuously. Processing handles this using two functions: <code>setup()</code> and <code>draw()</code>. The statements belonging to each function are enclosed in curly braces <code>{ }</code>. The braces mark the beginning and end of the function's code block.</p>
 
-  <pre><code>void setup() {
-  size(700, 300); // Must be the first statement
-  frameRate(20);  // Set the number of frames per second
-}</code></pre>
+<pre><code>void setup() {
+  size(700, 300);
+  frameRate(20);
+}
 
-  <p>The <code>setup()</code> function runs once when the program starts. It is used for one-time configuration, such as setting the canvas size and frame rate.</p>
-
-  <p>After <code>setup()</code> finishes, the <code>draw()</code> function begins. It runs repeatedly until the program stops. Even when a drawing does not yet move, we will usually place drawing commands inside <code>draw()</code>. This prepares the sketch for interaction and animation.</p>
-
-  <pre><code>void draw() {
-  background(0); // Clear and redraw the background each frame
-  println("I am printing this message 20 times a second!");
-}</code></pre>
-
+void draw() {
+  background(240);
+  ellipse(mouseX, mouseY, 50, 50);
+}</code></pre><p><code>setup()</code> runs once; <code>draw()</code> then repeats. <code>frameRate(20)</code> requests about 20 frames per second; actual performance can vary. <code>background()</code> clears the previous frame.</p>
+<p>In Lesson 0, drawing statements ran once. From here on, put one-time configuration in <code>setup()</code> and repeated drawing in <code>draw()</code>. Each full example on this page is a separate sketch; do not paste several <code>setup()</code> definitions into one sketch.</p>
+<p><strong>Try it:</strong> move the mouse. Then remove <code>background()</code> from <code>draw()</code>. Why does the picture change?</p>
   <h3 id="Mouse_Interaction_22">Mouse Interaction</h3>
 
   <p>Processing tracks the mouse cursor's position using two variables:</p>
@@ -50,7 +48,8 @@
 
 void draw() {
   background(255);          // White background
-  println(mouseX, mouseY);  // Print the current mouse position
+  ellipse(mouseX, mouseY, 30, 30);
+  println(mouseX, mouseY);  // Inspect coordinates in the console
 }</code></pre>
 
   <p>You can use this information to plan coordinates and later to position shapes dynamically on the canvas.</p>
@@ -121,6 +120,9 @@ void draw() {
 void draw() {
   background(255);
 
+  noFill(); // Compare the outlines without a fill hiding the difference
+  stroke(0);
+
   // Open shape
   beginShape();
   vertex(100, 100);
@@ -136,7 +138,7 @@ void draw() {
   endShape(CLOSE); // Connect the last vertex to the first
 }</code></pre>
 
-  <h3 id="Shape_Types_103">Shape Types</h3>
+  <h3 id="Shape_Types_103">Explore Further: Shape Types</h3>
 
   <p>When you pass a parameter to <code>beginShape()</code>, you can specify how Processing should use the vertices:</p>
   <ul>
@@ -175,7 +177,7 @@ void draw() {
 
   <p>Displayed below is one of Malevich's Suprematist compositions.</p>
   <p><img alt="One of Malevich's Suprematist compositions" src="../assets/images/malevich0.png"/></p>
-<p>You can find the code recreating this composition in the <a href="../code-examples/lesson2-code-examples.zip" download> code examples</a>.</p>
+<p>You can find the code recreating this composition in the <a href="../code-examples/lesson1-code-examples.zip" download> code examples</a>.</p>
 
   <h3 id="Challenge_166">Challenge</h3>
   <p>Recreate one of Malevich's paintings or create your own abstract design using <code>beginShape()</code> and <code>endShape()</code>. Experiment with angles, colors, and shapes.</p>
@@ -203,12 +205,13 @@ void draw() {
       <tr><td><code>endShape()</code></td><td>Finishes the shape definition.</td></tr>
       <tr><td><code>vertex(x, y)</code></td><td>Adds a vertex to the shape.</td></tr>
       <tr><td><code>fill(r, g, b)</code></td><td>Sets the fill color for shapes.</td></tr>
-      <tr><td><code>frameRate(fps)</code></td><td>Sets how many times per second <code>draw()</code> runs.</td></tr>
+      <tr><td><code>frameRate(fps)</code></td><td>Requests a target number of frames per second.</td></tr>
     </tbody>
   </table>
 
+<p><strong>Check yourself:</strong> why does <code>setup()</code> run only once? What does an arc from 0 to <code>PI</code> draw? How does <code>endShape(CLOSE)</code> change the outline?</p>
   <h3 id="lesson2-examples">Download the Examples</h3>
-  <p><a href="../code-examples/lesson2-code-examples.zip" download>Download all Lesson 2 code examples</a>.</p>
+  <p><a href="../code-examples/lesson1-code-examples.zip" download>Download the Lesson 1 code examples</a>.</p>
 
   <hr/>
 
@@ -216,44 +219,15 @@ void draw() {
 
   
   
+  
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
-
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-</script>
 
 </body>
 </html>

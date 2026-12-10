@@ -4,22 +4,23 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Course page description">
-  <title>CS1 – Programming Assignment 0</title>
+  <meta name="description" content="Programming Assignment 0: Getting Started">
+  <title>CS1 – Programming Assignment 0: Getting Started</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
   <header>
     <h1>Programming Assignment 0: Getting Started</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
     <p><strong>Goal:</strong> Become familiar with Processing’s coordinate system and practice placing shapes precisely on the canvas.</p>
 
   <h3>Your Task</h3>
-  <p>Create a new Processing sketch. Your sketch must contain:</p>
+  <p>Create a drawing with a few precise landmarks and your own shapes around them. Use a canvas at least 400 × 400 pixels so the required rectangle fits. Your sketch must contain:</p>
   <ul>
     <li>two diagonal lines: one from the upper-left corner to the lower-right corner and one from the upper-right corner to the lower-left corner;</li>
     <li>a rectangle 200 pixels wide and 300 pixels high, with its upper-left corner at <code>(0, 0)</code>;</li>
@@ -39,54 +40,25 @@
     Be creative, but make sure all required elements are clearly visible and easy to identify.
   </p>
 
-  <h3>Challenge</h3>
+  <h3>Optional Challenge</h3>
   <p>
     Change the dimensions of your canvas in <code>size()</code>. Does the circle remain centered?
     If not, revise the code so that it does. The built-in variables <code>width</code> and <code>height</code> will help.
   </p>
-  <h3>Submission</h3>
+  <h3>Check Your Drawing</h3><p>Are both diagonals visible? Is the circle centered? Drawing order matters: use transparency or draw outlines last if a filled shape hides another required element.</p><h3>Submission</h3>
 
-<p>Upload  your <a href="../resources/submission.html">properly named and compressed sketch </a> to Brightspace.</p>
-<p>Need help? Review  <a href="../lessons/lesson0.html">Lesson 0.</a>
+<p>Follow the <a href="../resources/submission.html">file naming and submission guidelines</a>. Each sketch must stay in its own folder with its matching <code>.pde</code> file. Put multiple sketch folders inside one assignment folder, compress that parent folder as a ZIP, and upload it to Brightspace. Unzip a copy and run every sketch before submitting.</p>
+<p>Need help? Review  <a href="../lessons/lesson0.html">Lesson 0.</a></p>
  
+  
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
-
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-</script>
 
 </body>
 </html>

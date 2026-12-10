@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 3: Buttons and Switches">
+  <title>CS1 – Programming Assignment 3: Buttons and Switches</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 3: Buttons and Switches</h1>
+  </header>
+
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+
+  <main><section><h2>Same Rectangle, Different Behavior</h2>
+<p>Create a small control panel with two labeled clickable regions. Make one behave like a momentary button and the other like a switch. Choose what they control: a lamp, a face, a tiny machine, or something else you invent. Simple drawings are enough; no images or sound are needed yet.</p>
+<ul>
+<li><strong>Button:</strong> show a visible effect only while the mouse is held inside its region. Releasing the mouse or moving outside should end the effect.</li>
+<li><strong>Switch:</strong> each new press inside its region changes a remembered on/off state exactly once. It stays in that state after release. The next press inside changes it back.</li>
+<li>Use a global Boolean for the switch state, coordinate checks for each region, and a <code>mousePressed()</code> event function. Add <code>keyPressed()</code> so tapping lowercase r resets the switch to off.</li>
+</ul>
+<p>Use the lesson's tools, but decide how to turn the momentary button into a switch yourself. Keep only one definition of each event function.</p>
+<h3>Explain and Test</h3>
+<p>In a few comments, explain why checking <code>mousePressed</code> and coordinates in <code>draw()</code> does not limit a toggle to one change per press. Draw a short sequence of memory diagrams for your switch: initial state, first press, several held frames, release, second press. Include a photo of your hand-drawn diagrams or a separate image.</p>
+<p>Test a quick click, a long hold, a click outside, dragging into the switch while already holding the mouse, and the reset key. Dragging into the switch should not count as a new press inside it. Confirm that the momentary button and switch work independently.</p>
+<h3>Turn It In</h3>
+<p>Submit the complete sketch folder as a ZIP through Brightspace, with your name, explanation, memory diagrams, and a short note about one test result. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p>
+<p><strong>Optional:</strong> give the controls more personality or add a second independent switch.</p>
+<p><a href="../lessons/lesson3.html">Back to Lesson 3</a></p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p></main>
+
+  <footer><p>CS1 · Processing Java mode</p></footer>
+
+
+
+</body>
+</html>

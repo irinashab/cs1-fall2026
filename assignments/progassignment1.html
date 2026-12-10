@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Course page description">
-  <title>CS1 – Programming Assignment 1</title>
+  <meta name="description" content="Programming Assignment 1: Shapes and Coordinates">
+  <title>CS1 – Programming Assignment 1: Shapes and Coordinates</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
-<body>
+<body id="top">
   <header>
-    <h1>Assignment 1 - Getting Comfortable with Shapes and Coordinates in Processing</h1>
+    <h1>Programming Assignment 1: Shapes and Coordinates</h1>
   </header>
 
-  <div id="navigation-placeholder"></div>
+  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
 
   <main>
+    
     <p>In this assignment, you will practice drawing and combining shapes in Processing. The main goal is to help you become comfortable placing shapes on the canvas using coordinates and to see how more complex images can be built from simple geometric pieces.</p>
 
   <p>Keep the <a href="https://processing.org/reference/" rel="noopener noreferrer" target="_blank">Processing Reference</a> handy while you work.</p>
@@ -32,20 +33,20 @@
     <li>Create a folder named <code>yourNameAssignment1</code>.</li>
     <li>Open a new Processing sketch and save it in this folder under an appropriate name.</li>
   </ol>
-  <p>You may create multiple sketches inside this folder. You do not need to put everything into a single sketch.</p>
+  <p>Save each sketch in its own subfolder inside this assignment folder. Complete both required tasks and any two choice tasks: four tasks in total. You may combine choice tasks into one scene if each remains easy to identify.</p>
 
   <h3>Required Tasks (Everyone)</h3>
 
   <h4>1. Using <code>arc()</code></h4>
   <p>Write a sketch using the <code>arc()</code> function that reproduces the four arc shapes in the figure below.</p>
   <p><img alt="Four examples of arcs with different starting and stopping angles" src="../assets/images/ass1img0.png"/></p>
-  <p>This task is meant to help you connect numerical angle values to visual results.</p>
+  <p>Predict the start and stop angles before running each arc.</p>
 
   <h4>2. Ellipses and Arcs</h4>
   <p>Create another sketch. Using either <code>ellipse()</code> or <code>arc()</code>, draw the figure below on a 200 × 200 pixel canvas.</p>
   <p><img alt="Four curved black shapes forming a white diamond-like area in the center" src="../assets/images/ass1img1.png"/></p>
   <p><strong>Tip:</strong> It often helps to sketch the figure on paper first or imagine a bounding box before coding.</p>
-  <p>This task is meant to help you connect numerical angle values to visual results.</p>
+  
 
   <h3>Choose TWO of the Following Tasks</h3>
   <p>Pick any two of the tasks below and complete them in Processing.</p>
@@ -91,59 +92,23 @@
   <h3>Code Requirements</h3>
   <ul>
     <li>Begin every sketch with a comment containing your name.</li>
-    <li>Your code should be well commented.</li>
     <li>Comments should identify the major parts of the drawing and explain coordinates, angles, or construction choices that are not immediately obvious.</li>
     <li>Artistic perfection is not required—clarity and thoughtful construction matter more.</li>
   </ul>
 
-  <h3>Submission</h3>
-  <ol>
-    <li>Right-click the <code>yourNameAssignment1</code> folder and select <strong>Compress</strong>.</li>
-    <li>This will create a file named <code>yourNameAssignment1.zip</code>.</li>
-    <li>Upload this single ZIP file.</li>
-  </ol>
-<p>Need help? Review  <a href="../lessons/lesson1.html">Lesson 1.</a>
+<h3>Submission</h3><p>Follow the <a href="../resources/submission.html">file naming and submission guidelines</a>. Each sketch must stay in its own folder with its matching <code>.pde</code> file. Put multiple sketch folders inside one assignment folder, compress that parent folder as a ZIP, and upload it to Brightspace. Unzip a copy and run every sketch before submitting.</p><p>Need help? Review  <a href="../lessons/lesson1.html">Lesson 1.</a></p>
  
   <p><strong>Remember:</strong> Every task in this assignment is about thinking geometrically: Where is this shape? Why is it there? How do angles and coordinates control what I see?</p>
 
+  
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
   </main>
 
-  <div id="footer-placeholder"></div>
+  <footer><p>CS1 · Processing Java mode</p></footer>
 
-  <script>
-  const siteRoot = window.location.hostname.endsWith("github.io")
-    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
-    : "/";
 
-  fetch(`${siteRoot}assets/includes/navigation.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Navigation request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      const placeholder = document.getElementById("navigation-placeholder");
-      placeholder.innerHTML = html;
-
-      placeholder.querySelectorAll("a[data-path]").forEach(link => {
-        link.href = `${siteRoot}${link.dataset.path}`;
-      });
-    })
-    .catch(error => console.error("Navigation load failed:", error));
-
-  fetch(`${siteRoot}assets/includes/footer.html`)
-    .then(response => {
-      if (!response.ok) {
-        throw new Error(`Footer request failed: ${response.status}`);
-      }
-      return response.text();
-    })
-    .then(html => {
-      document.getElementById("footer-placeholder").innerHTML = html;
-    })
-    .catch(error => console.error("Footer load failed:", error));
-</script>
 
 </body>
 </html>
