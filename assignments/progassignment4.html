@@ -13,9 +13,10 @@
     <h1>Programming Assignment 4: Make Something Happen</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
-  <main><section><h2>Make Something Happen</h2>
+  <main>
+    <section><h2>Make Something Happen</h2>
 <p>Create a small interactive scene that responds to someone using the mouse or keyboard. Surprise us, tell a tiny story, make a joke, or invent a strange machine. <strong>You decide what the interaction means.</strong></p>
 <p>Before opening the practice sketches, jot down two sentences: what can someone click or which key can they press, and what happens in your sketch because of it?</p>
 <h3>One Idea: Three Doors</h3>
@@ -33,12 +34,48 @@
 <h3>Turn It In</h3>
 <p>Submit your complete sketch folder, including its <code>data</code> folder, as a ZIP through Brightspace. Include your name, your two-sentence idea, the test comment, and credits for borrowed media in the sketch comments. Unzip a copy and run it before submitting.</p>
 <p><a href="../resources/submission.html">File naming and submission guidelines</a> · <a href="../lessons/lesson4.html">Lesson 4 toolbox</a></p>
-<p><strong>If you want more:</strong> add a reset, make a second choice matter, or let an unexpected click reveal a secret.</p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p>
-</main>
+<p><strong>If you want more:</strong> add a reset, make a second choice matter, or let an unexpected click reveal a secret.</p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

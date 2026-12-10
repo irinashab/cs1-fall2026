@@ -13,14 +13,15 @@
     <h1>Lesson 4: Images, Sound, and Choices</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
-  <main><section><h2>What Will Your Sketch Do?</h2>
+  <main>
+    <section><h2>What Will Your Sketch Do?</h2>
 <p>Your sketch will respond to someone using the mouse or keyboard. Before coding, decide what they can click or which key they can press, and what will change in your sketch as a result. They might click an object to reveal a surprise, choose where a story goes, or operate a strange machine. You choose the idea.</p>
 <p>This page is a toolbox, not a recipe. Each example is a <strong>separate, complete sketch in Processing Java mode</strong>. Try a tool when you need it. Your project does not have to look like any example.</p>
 </section>
 <section id="images"><h2>Put an Image on the Canvas</h2>
-<p>Save your sketch first. Use <strong>Sketch → Add File…</strong> to add an image, or drag the file onto the editor. Processing places it in the sketch’s <code>data</code> folder. Try the <a href="../media/lesson4/practice.jpg" download>practice image</a> or use your own JPG or PNG.</p>
+<p>Save your sketch first. Use <strong>Sketch → Add File…</strong> to add an image, or drag the file onto the editor. Processing places it in the sketch’s <code>data</code> folder. Try the <a href="../media/lesson3/practice.jpg" download>practice image</a> or use your own JPG or PNG.</p>
 <p><strong>Where the files belong:</strong></p>
 <ul>
   <li>The sketch folder, <strong>imagePractice</strong>, contains:
@@ -48,7 +49,7 @@ void draw() {
 <p><code>PImage</code> names the image type. Load the file once in <code>setup()</code>; draw it with <code>image()</code>. The last four arguments give the upper-left corner and display size. Changing the proportions can stretch the image.</p>
 <p>If the image is missing, <code>picture</code> may be <code>null</code>: it has no image to refer to. Check the filename, capitalization, extension, and the current sketch’s data folder. Drawing an image does not automatically make it clickable.</p></section>
 <section id="sound"><h2>Play a Sound When Something Happens</h2>
-<p>Install the Processing Foundation’s <strong>Sound</strong> library through <strong>Sketch → Import Library → Add Library…</strong> if needed. Add <a href="../media/lesson4/ding.mp3" download>ding.mp3</a> to your saved sketch, just as you added an image.</p>
+<p>Install the Processing Foundation’s <strong>Sound</strong> library through <strong>Sketch → Import Library → Add Library…</strong> if needed. Add <a href="../media/lesson3/ding.mp3" download>ding.mp3</a> to your saved sketch, just as you added an image.</p>
 <pre><code>import processing.sound.*;
 
 SoundFile effect;
@@ -104,12 +105,48 @@ void keyPressed() {
 <p>When combining examples, keep one <code>setup()</code>, one <code>draw()</code>, and one function for each event. Move the relevant statements into those functions rather than pasting several complete sketches together. Each project needs its own media files in its own data folder.</p>
 <p>Start with one image and one short sound. Use the practice files or simple placeholders so searching for media does not take over the project. Credit borrowed media and use material you have permission to reuse.</p>
 <p><a href="../code-examples/lesson4-toolbox.zip" download>Download the three separate practice sketches with their media</a>. These demonstrate individual tools, not a finished project.</p>
-<p>Ready to make something of your own? <a href="../assignments/progassignment4.html">Programming Assignment 4: Make Something Happen</a>.</p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p>
-</main>
+<p>Ready to make something of your own? <a href="../assignments/progassignment4.html">Programming Assignment 4: Make Something Happen</a>.</p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

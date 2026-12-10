@@ -4,18 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Programming Assignment 6: while() Loop Drills">
+  <meta name="description" content="Programming Assignment 6: while Loop Drills">
   <title>CS1 – Programming Assignment 6: while Loop Drills</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body id="top">
   <header>
-    <h1>Programming Assignment 6: while() Loop Drills</h1>
+    <h1>Programming Assignment 6: while Loop Drills</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
-  <main><section><h2>1. Trace Before Running</h2>
+  <main>
+    <section><h2>1. Trace Before Running</h2>
 <p>Write the output and the final value of <code>n</code>. Then test this fragment inside <code>setup()</code>.</p>
 <pre><code>int n = 12;
 while (n &gt; 1) {
@@ -41,11 +42,48 @@ while (n &lt;= 5) {
 <p>In a comment, explain why the column counter starts over for each row. No checkerboard, offset rows, or additional patterns are required.</p>
 <h2>Submission</h2>
 <p>Put the console tasks together in one sketch and each drawing task in its own sketch folder. Include your predictions and explanations in comments. Compress the assignment folder as a ZIP for Brightspace. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p>
-<p><a href="../lessons/lesson6.html">Back to Lesson 6</a></p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p></main>
+<p><a href="../lessons/lesson6.html">Back to Lesson 6</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

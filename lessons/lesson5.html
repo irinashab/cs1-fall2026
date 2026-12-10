@@ -4,19 +4,19 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Lesson 5: Repetition with for() Loops">
+  <meta name="description" content="Lesson 5: Repetition with for Loops">
   <title>CS1 – Lesson 5: Repetition with for Loops</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body id="top">
   <header>
-    <h1>Lesson 5: Repetition with for() Loops</h1>
+    <h1>Lesson 5: Repetition with for Loops</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
   <main>
-<p>An <code>if</code> statement decides whether a block runs. A loop can run a block repeatedly. Our first goal is to follow the order of execution and explain why a loop stops.</p>
+    <p>An <code>if</code> statement decides whether a block runs. A loop can run a block repeatedly. Our first goal is to follow the order of execution and explain why a loop stops.</p>
 <h2>1. Find what changes</h2><p>Look at these statements before running them. What stays the same? What changes?</p><pre><code>ellipse(40, 100, 20, 20);
 ellipse(80, 100, 20, 20);
 ellipse(120, 100, 20, 20);
@@ -83,11 +83,48 @@ void draw() {
 <p>A loop inside <code>draw()</code> must finish before that frame can finish. Do not use a loop to wait for the next click; let <code>draw()</code> return and use the event handlers from Lesson 3.</p>
 <h2>Check Your Understanding</h2>
 <ul><li>What happens first: the condition check or the body? When does the update run?</li><li>Can a loop run zero times? Give an example.</li><li>A loop starts at 0 and continues while its counter is less than 6. How many iterations does it run?</li><li>Why can’t you use a counter declared in the loop header after the loop ends?</li><li>If a loop draws four shapes in each of three frames, how many drawing calls occur? How many shapes remain visible if each frame clears the background?</li></ul>
-<p>Ready to practice repetition? Go to <a href="../assignments/progassignment5.html">Programming Assignment 5: Repetition with a Purpose</a>.</p><p class="back-to-top"><a href="#top">↑ Back to top</a></p></main>
+<p>Ready to practice repetition? Go to <a href="../assignments/progassignment5.html">Programming Assignment 5: Repetition with a Purpose</a>.</p>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

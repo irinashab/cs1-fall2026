@@ -13,9 +13,10 @@
     <h1>Lesson 6: while Loops and a Little Nesting</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
-  <main><section><h2>1. Repeat While a Condition Is True</h2>
+  <main>
+    <section><h2>1. Repeat While a Condition Is True</h2>
 <p>A <code>for</code> loop keeps initialization, condition, and update in its header. A <code>while</code> loop has only a condition in its header:</p>
 <pre><code>while (condition) {
   // Statements to repeat
@@ -91,11 +92,48 @@ while (n &lt;= 5) {
 <p><code>row</code> stays fixed while <code>col</code> visits 0, 1, and 2. Then <code>row</code> increases, and a new <code>col</code> starts at 0. The inner drawing statement runs 2 × 3 = 6 times.</p>
 <p>The column number controls x; the row number controls y. Multiplying by 70 gives the spacing between centers. <strong>Predict:</strong> what happens if <code>col</code> is initialized only once, before the outer loop?</p>
 <p>That is enough nesting for now. We will return to grids when we need them.</p></section>
-<section><h2>Practice</h2><p><a href="../assignments/progassignment6.html">Programming Assignment 6: while Loop Drills</a></p></section><p class="back-to-top"><a href="#top">↑ Back to top</a></p></main>
+<section><h2>Practice</h2><p><a href="../assignments/progassignment6.html">Programming Assignment 6: while Loop Drills</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

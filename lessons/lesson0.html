@@ -13,11 +13,10 @@
     <h1>Lesson 0: Welcome!</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
   <main>
-    
-<h2>What is Computer Science?</h2>
+    <h2>What is Computer Science?</h2>
 <p>Computer science studies how we represent information and solve problems using precise instructions. Programming gives us a way to express those instructions and test our ideas.</p>
 <p>An <strong>algorithm</strong> is a finite sequence of clear steps for solving a problem. This semester, you will turn ideas into programs, test what happens, and revise them.</p>
   <aside>
@@ -175,35 +174,65 @@ ellipse(250, 200, 100, 100);</code></pre>
 
   <ul>
     <li>
-      <a href="../code-examples/lesson0BasicShapes.zip" download><code>lesson0BasicShapes</code></a>:
+      <a href="../code-examples/lesson1BasicShapes.zip" download><code>lesson1BasicShapes</code></a>:
       coordinates, shapes, color, transparency, and the built-in <code>width</code> and <code>height</code> variables.
     </li>
     <li>
-      <a href="../code-examples/lesson0RectangleModes.zip" download><code>lesson0RectangleModes</code></a>:
+      <a href="../code-examples/lesson1RectangleModes.zip" download><code>lesson1RectangleModes</code></a>:
       compare <code>CORNER</code>, <code>CENTER</code>, and <code>CORNERS</code>.
     </li>
     <li>
-      <a href="../code-examples/lesson0EllipseModes.zip" download><code>lesson0EllipseModes</code></a>:
+      <a href="../code-examples/lesson1EllipseModes.zip" download><code>lesson1EllipseModes</code></a>:
       compare the different ways Processing interprets ellipse parameters.
     </li>
     <li>
-      <a href="../code-examples/lesson0EllipseInTheBox.zip" download><code>lesson0EllipseInTheBox</code></a>:
+      <a href="../code-examples/lesson1EllipseInTheBox.zip" download><code>lesson1EllipseInTheBox</code></a>:
       connect ellipse modes to their bounding boxes.
     </li>
   </ul>
 
  <p><strong> Now go to <a href="../assignments/progassignment0.html">Programming Assignment 0.</a></strong></p>
-  
-
-  
     <p class="back-to-top">
   <a href="#top">↑ Back to top</a>
 </p>
   </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

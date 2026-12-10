@@ -13,11 +13,10 @@
     <h1>Lesson 1: More Sophisticated Shapes</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
   <main>
-    
-   <h2 id="The_Flow_of_a_Program_2">The Flow of a Program</h2>
+    <h2 id="The_Flow_of_a_Program_2">The Flow of a Program</h2>
 
   <p>When writing a program, some tasks need to happen once, while others repeat continuously. Processing handles this using two functions: <code>setup()</code> and <code>draw()</code>. The statements belonging to each function are enclosed in curly braces <code>{ }</code>. The braces mark the beginning and end of the function's code block.</p>
 
@@ -177,7 +176,7 @@ void draw() {
 
   <p>Displayed below is one of Malevich's Suprematist compositions.</p>
   <p><img alt="One of Malevich's Suprematist compositions" src="../assets/images/malevich0.png"/></p>
-<p>You can find the code recreating this composition in the <a href="../code-examples/lesson1-code-examples.zip" download> code examples</a>.</p>
+<p>You can find the code recreating this composition in the <a href="../code-examples/lesson1-examples.zip" download> code examples</a>.</p>
 
   <h3 id="Challenge_166">Challenge</h3>
   <p>Recreate one of Malevich's paintings or create your own abstract design using <code>beginShape()</code> and <code>endShape()</code>. Experiment with angles, colors, and shapes.</p>
@@ -211,23 +210,52 @@ void draw() {
 
 <p><strong>Check yourself:</strong> why does <code>setup()</code> run only once? What does an arc from 0 to <code>PI</code> draw? How does <code>endShape(CLOSE)</code> change the outline?</p>
   <h3 id="lesson2-examples">Download the Examples</h3>
-  <p><a href="../code-examples/lesson1-code-examples.zip" download>Download the Lesson 1 code examples</a>.</p>
+  <p><a href="../code-examples/lesson1-examples.zip" download>Download the Lesson 1 code examples</a>.</p>
 
   <hr/>
 
   <p><strong> Now go to <a href="../assignments/progassignment1.html">Programming Assignment 1. </a></strong></p>
-
-  
-  
-  
     <p class="back-to-top">
   <a href="#top">↑ Back to top</a>
 </p>
   </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>

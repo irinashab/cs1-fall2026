@@ -13,10 +13,9 @@
     <h1>Programming Assignment 1: Shapes and Coordinates</h1>
   </header>
 
-  <nav aria-label="Course navigation"><a href="../index.html">Course units</a> · <a href="../resources/submission.html">Submitting sketches</a></nav>
+  <div id="navigation-placeholder"></div>
 
   <main>
-    
     <p>In this assignment, you will practice drawing and combining shapes in Processing. The main goal is to help you become comfortable placing shapes on the canvas using coordinates and to see how more complex images can be built from simple geometric pieces.</p>
 
   <p>Keep the <a href="https://processing.org/reference/" rel="noopener noreferrer" target="_blank">Processing Reference</a> handy while you work.</p>
@@ -99,16 +98,47 @@
 <h3>Submission</h3><p>Follow the <a href="../resources/submission.html">file naming and submission guidelines</a>. Each sketch must stay in its own folder with its matching <code>.pde</code> file. Put multiple sketch folders inside one assignment folder, compress that parent folder as a ZIP, and upload it to Brightspace. Unzip a copy and run every sketch before submitting.</p><p>Need help? Review  <a href="../lessons/lesson1.html">Lesson 1.</a></p>
  
   <p><strong>Remember:</strong> Every task in this assignment is about thinking geometrically: Where is this shape? Why is it there? How do angles and coordinates control what I see?</p>
-
-  
     <p class="back-to-top">
   <a href="#top">↑ Back to top</a>
 </p>
   </main>
 
-  <footer><p>CS1 · Processing Java mode</p></footer>
+  <div id="footer-placeholder"></div>
 
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
 
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
 
 </body>
 </html>
