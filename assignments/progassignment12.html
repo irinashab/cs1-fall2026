@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 12: A First Look at 3D">
+  <title>CS1 – Programming Assignment 12: A First Look at 3D</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 12: A First Look at 3D</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Rotation</h2><p>Make a box rotate around two axes at different speeds. Use a rectangular box rather than a cube so its orientation is easy to see. Compare the result when you exchange the order of the rotations. Add a comment describing what you observed.</p>
+<h2>2. Depth</h2><p>Draw two spheres with the same radius at different z positions. Give each its own <code>pushMatrix()</code>/<code>popMatrix()</code> pair. Set both depths to zero, then restore them. Explain the apparent size difference.</p>
+<h2>3. A Control</h2><p>Add keyboard controls to one of your sketches so the person running it can change an object's z position. Keep the depth between −150 and 150. You choose the keys. The object should remain at its new depth after the key is released.</p><p>Use a separate control to pause and resume rotation, or switch between a box and a sphere. Include a short on-screen instruction or a comment explaining your controls.</p>
+<h2>4. Lighting</h2><p>Compare default lighting with a point light in one sketch. Change the light's position or color and describe the effect in a comment. Keep this experiment separate from the depth control so you can tell what caused each change.</p>
+<h2>Optional: Build a Small Model</h2><p>Combine a few boxes and spheres into a robot, sculpture, or other small model. Use functions or a class if they help organize it. Custom vertices are optional.</p>
+<h2>Submission</h2><p>Submit your complete sketch folders together in one ZIP through Brightspace, with your name and the short observation comments. You may combine tasks 1–3 in one sketch. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson13.html">Back to Lesson 13</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

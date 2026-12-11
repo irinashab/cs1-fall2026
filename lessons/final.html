@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="CS1 final project requirements, proposal, presentation, report, and ZIP submission instructions.">
+  <title>CS1 – Final Project Guidelines</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Grand Finale: Final Project Guidelines</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Make Something of Your Own</h2>
+<p>Your final project brings together what you have learned in CS1. Build a game, animation, visualization, tool, interactive story, or another idea you want to explore. Choose something you can finish, test, and explain.</p>
+<h3>Extend Your Midterm</h3><p>Make a substantial improvement to your earlier project. Explain what you are adding, how it changes the experience or program structure, and which new course ideas you will use. A new color scheme or a few renamed variables is not enough.</p>
+<h3>Or Start Fresh</h3><p>Develop a new idea that meaningfully uses the course material. Begin with the smallest working version, then add features. A small finished project is stronger than a large collection of unfinished features.</p></section>
+<section><h2>2. Required Programming Ideas</h2><p>Your project must meaningfully use:</p>
+<ul><li>Variables to store state.</li><li>Conditionals and loops.</li><li>Your own functions to organize work and avoid duplicated code.</li><li>Arrays to manage a collection.</li><li>Your own classes and objects, with state and methods appropriate to your design.</li></ul>
+<p>Use these ideas where they do real work; unused declarations do not demonstrate them. Inheritance, PVectors, 3D, image filters, and typography are options, not additional requirements. Images and sound are welcome when they support your project.</p>
+<h3>Usability and Code Quality</h3><ul><li>The program must run, do what you describe, and work in fullscreen.</li><li>Include a help screen or help display explaining the controls, accessible with a key such as <code>i</code>.</li><li>Include a reset option, such as <code>r</code>, that returns the project to its starting state.</li><li>Use meaningful names, consistent indentation, and comments explaining non-obvious decisions.</li></ul>
+<p>Test the main interaction, repeated actions, boundaries, and reset. Check that the help and controls still work in fullscreen.</p></section>
+<section><h2>3. Proposal</h2><p>Submit a short proposal through Brightspace with:</p>
+<ul><li>Your name and project title.</li><li>Whether you are extending your midterm or starting fresh.</li><li>What the project does and how someone interacts with it, in 2–3 sentences.</li><li>What your arrays will store, what your own class will represent, and which tasks your functions will handle.</li><li>The smallest working version you will build first, one optional feature, and the part you expect to find difficult.</li></ul>
+<p>If extending your midterm, identify the planned changes clearly.</p></section>
+<section id="what-you-submit"><h2>4. What You Submit</h2>
+<h3>Complete Project and Report</h3><p>Submit <strong>one ZIP file</strong> through the final-project dropbox in Brightspace. Create a parent folder named <strong>yourNameFinalProject</strong> containing:</p>
+<ul><li><strong>Your complete Processing sketch folder</strong>, including every <code>.pde</code> tab. Keep the sketch folder and main <code>.pde</code> file names identical.</li><li><strong>The sketch's data folder</strong>, inside that sketch folder, containing all required images, fonts, sounds, and other media.</li><li><strong>Your final report as a PDF.</strong></li></ul>
+<p>Compress the parent folder, not just the main <code>.pde</code> file. Do not submit loose code files, a screenshot instead of code, or a ZIP missing the files needed to run the sketch.</p>
+<p><strong>Before uploading:</strong> unzip a copy into a different location. Open its main <code>.pde</code> file and run the project. Check the media, help, fullscreen behavior, and reset. Then upload the ZIP and confirm the submission in Brightspace.</p>
+<p><strong>I will not grade projects that are not compressed properly.</strong> Review the <a href="../resources/submission.html">file naming and submission guidelines</a> if needed.</p>
+<h3>What Goes in the PDF Report?</h3><ul><li><strong>Title, your name, and a short summary</strong> of what you built.</li><li><strong>How to run and use it:</strong> controls, required libraries, and any other setup beyond standard Processing Java mode.</li><li><strong>How you built it:</strong> explain the important state, arrays, classes, and functions. If extending the midterm, distinguish the earlier work from your additions.</li><li><strong>Testing and reflection:</strong> describe a significant problem, how you investigated and addressed it, what works, and any known limitations. Explain what you are most pleased with.</li><li><strong>Credits:</strong> identify borrowed media, permitted code, tutorials, or other external sources with links.</li><li><strong>At least three screenshots:</strong> the opening view, the main interaction, and another meaningful state or mode. Include captions explaining what each shows.</li></ul>
+<p>Write clearly and specifically about your own project. There is no need to reproduce the entire source code in the report.</p></section>
+<section><h2>5. Presentation</h2><p>Demonstrate your project in class. Explain the idea, show the main interaction, and walk through one important part of your code. Be ready to explain how your arrays, classes, and functions contribute.</p><p>If the presentation takes place before the submission deadline, show the current version and identify what remains to be finished. You must still present even if the project is not quite ready.</p></section>
+<section><h2>6. Original Work and AI</h2><p><strong>Do not use AI to generate your code or your write-up.</strong> General questions and exploration are allowed under the course policy; the work you submit must be your own.</p><p>You must understand and be able to explain all submitted code, including techniques not covered in class. Credit permitted outside material. A citation does not make a copied or AI-generated project acceptable as your own work.</p></section>
+<section><h2>7. Dates and Evaluation</h2><p>Follow the proposal, presentation, and final-submission dates announced for your section in Brightspace. The final deadline applies to <strong>both the complete project and the PDF report</strong> and is firm.</p><p>The project will be evaluated on working functionality, meaningful use of the required programming ideas, readable organization, usability and testing, documentation, and your ability to explain the work.</p><p>Start with a working core. Add features only when that core is reliable, and leave time to test the exact files you will submit.</p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 9: Give It a Life">
+  <title>CS1 – Programming Assignment 9: Give It a Life</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 9: Give It a Life</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section id="assignment">
+ 
+  <p>A sleepy robot. A dramatic houseplant. A star with stage fright. Invent something that has a look, a little personality, and something it <em>does</em>—then build a class for it.</p>
+  <p>Put at least <strong>two objects</strong> in your sketch. They come from the same class, but different starting values should give them different lives. Maybe one plant grows faster, one robot blinks nervously, or one battery runs out before the other.</p>
+
+  <h3>The Essentials</h3>
+  <ul>
+    <li><strong>Your own class</strong> with at least three meaningful instance variables and a parameterized constructor that initializes them.</li>
+    <li>A <strong>display method</strong> and a separate <strong>behavior method</strong> that changes the object's state in a visible way.</li>
+    <li><strong>Two independent objects</strong>, created with separate <code>new</code> calls in <code>setup()</code> and brought to life through method calls in <code>draw()</code>.</li>
+  </ul>
+  <p><strong>The catch:</strong> a Ball with a new name or a different shape is still the lecture example. Give your creation behavior that fits what it is. No inheritance needed.</p>
+
+  <h3>Before You Code</h3>
+  <p>Jot a few lines at the top of your sketch: What are you making? What three things does each object need to remember? What will it do?</p>
+
+  <h3>Take It for a Test Drive</h3>
+  <p>Run it long enough to see what happens at its limits. Change or pause one object's behavior and check that the other keeps doing its own thing. Leave a brief comment about what you tested and anything you fixed.</p>
+
+  <h3>Turn It In</h3>
+  <p>Submit your complete sketch folder (all <code>.pde</code> tabs and any media) as a ZIP through Brightspace, with your short planning and testing comments and a screenshot showing both objects. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p>
+  <p><strong>Want an encore?</strong> Make one object react to a click, add a reset, or introduce a third object with a very different personality.</p>
+</section><p><a href="../lessons/lesson10.html">Back to Lesson 10</a></p>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

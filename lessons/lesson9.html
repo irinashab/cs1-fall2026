@@ -4,223 +4,90 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="author" content="Irina Shablinsky">
-  <meta name="description" content="Lesson 9: classes, objects, constructors, and Programming Assignment 9 in Processing.">
-  <title>CS1 – Lesson 9: A Touch of Class</title>
+  <meta name="description" content="Lesson 9: Arrays">
+  <title>CS1 – Lesson 9: Arrays</title>
   <link rel="stylesheet" href="../assets/style.css">
 </head>
 <body id="top">
   <header>
-    <h1>Lesson 9: A Touch of Class</h1>
+    <h1>Lesson 9: Arrays</h1>
   </header>
 
   <div id="navigation-placeholder"></div>
 
   <main>
-    <section>
-  <h2>Learning Goals</h2>
-  <p>By the end of this lesson, you will be able to define a simple class, create objects with constructors, and use each object's methods to display it and change its state.</p>
-  <ul>
-    <li>Distinguish a class from an object.</li>
-    <li>Identify instance variables, methods, and constructors.</li>
-    <li>Use <code>setup()</code> and <code>draw()</code> to animate independent objects.</li>
-    <li>Design and test a class of your own.</li>
-  </ul>
-</section>
-<section>
-  <h2>1. Classes and Objects</h2>
-  <p>A <strong>class</strong> defines a type of object: the data each object stores and the operations it can perform. An <strong>object</strong> is one particular instance of that class. For example, <code>Ball</code> is a class; <code>firstBall</code> can refer to one Ball object and <code>secondBall</code> to another.</p>
-  <p>Think of a class as a blueprint and an object as a house built from it: one blueprint can produce many houses, and each house can have its own paint color and furniture.</p>
-  <p>A class groups two things together:</p>
-  <ul>
-    <li><strong>State:</strong> instance variables that hold an object's current data, such as its position and speed. Each object gets its own copies.</li>
-    <li><strong>Methods:</strong> functions defined inside the class. A method can use the object's state to draw it or change that state.</li>
-  </ul>
-  <p>A constructor supplies the object's initial state when the object is created. The class definition alone does not create or draw any objects.</p>
-</section>
-<section>
-  <h2>2. First Complete Sketch: A Simple Constructor</h2>
-  <p>Open a new sketch in <strong>Processing Java mode</strong>. Copy this entire example into the sketch and run it. Each complete sketch in this lesson runs separately; replace the earlier sketch when trying the next one.</p>
-<pre><code>Ball myBall;
+    <section><h2>1. One Name, Several Values</h2>
+<p>Suppose you need five scores. You could declare <code>score1</code>, <code>score2</code>, and so on. An <strong>array</strong> stores several values of the same type in numbered elements, so you can use one name and a loop to work with them.</p>
+<pre><code>int[] scores = {85, 90, 78, 92, 88};</code></pre>
+<p><code>int[]</code> means “array of integers.” The braces supply the five starting values. Each element has an <strong>index</strong>: a position number starting at 0. The first score is <code>scores[0]</code>; the fifth is <code>scores[4]</code>.</p>
+</section><section><h2>2. An Array Memory Diagram</h2>
+<p>The array variable refers to an array containing the elements. In a <strong>memory diagram</strong>, use an arrow from the variable to a row of boxes. Write indices above the boxes and values inside them.</p>
+<figure style="margin:1.5rem 0;overflow-x:auto"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 740 175" role="img" aria-labelledby="array-title array-desc" style="width:100%;min-width:500px;max-width:900px;height:auto"><title id="array-title">scores refers to five indexed elements</title><desc id="array-desc">The variable scores points to an array. Indices 0, 1, 2, 3, and 4 contain 85, 90, 78, 92, and 88 respectively.</desc><g font-family="Arial, sans-serif" fill="#172b3a"><text x="15" y="85" font-size="22">scores</text><line x1="100" y1="80" x2="210" y2="80" stroke="#172b3a" stroke-width="2"/><path d="M200 74 L212 80 L200 86" fill="none" stroke="#172b3a" stroke-width="2"/><text x="272" y="39" text-anchor="middle" font-size="18">0</text><rect x="230" y="50" width="85" height="65" fill="none" stroke="#172b3a" stroke-width="2"/><text x="272" y="92" text-anchor="middle" font-size="24">85</text><text x="367" y="39" text-anchor="middle" font-size="18">1</text><rect x="325" y="50" width="85" height="65" fill="none" stroke="#172b3a" stroke-width="2"/><text x="367" y="92" text-anchor="middle" font-size="24">90</text><text x="462" y="39" text-anchor="middle" font-size="18">2</text><rect x="420" y="50" width="85" height="65" fill="none" stroke="#172b3a" stroke-width="2"/><text x="462" y="92" text-anchor="middle" font-size="24">78</text><text x="557" y="39" text-anchor="middle" font-size="18">3</text><rect x="515" y="50" width="85" height="65" fill="none" stroke="#172b3a" stroke-width="2"/><text x="557" y="92" text-anchor="middle" font-size="24">92</text><text x="652" y="39" text-anchor="middle" font-size="18">4</text><rect x="610" y="50" width="85" height="65" fill="none" stroke="#172b3a" stroke-width="2"/><text x="652" y="92" text-anchor="middle" font-size="24">88</text><text x="230" y="148" font-size="17">5 elements; valid indices: 0 through 4</text></g></svg><figcaption>Indices identify the boxes. Values are what the boxes contain. This is a conceptual diagram, not a physical memory layout.</figcaption></figure>
+<p><code>scores[2]</code> means the element at index 2, whose value is 78. The index and the stored value are different things.</p>
+<pre><code>void setup() {
+  int[] scores = {85, 90, 78, 92, 88};
+  println(scores[2]);
+  scores[2] = 81;
+  println(scores[2]);
+}</code></pre>
+<p>This prints 78, then 81. Only the element at index 2 changes. Update that box in your diagram.</p></section>
+<section><h2>3. Declare, Create, Fill</h2>
+<p>You can supply starting values in braces, as above, or create an array of a chosen length and fill it later:</p>
+<pre><code>int[] numbers; // Declare an array variable for the sketch.
 
 void setup() {
-  size(600, 400);
-  myBall = new Ball();
-}
+  numbers = new int[5]; // Create an array with five elements.
+  numbers[0] = 12;
+  numbers[4] = 30;
+  println(numbers[0], numbers[1], numbers[4]);
+}</code></pre>
+<p><code>int[] numbers;</code> declares the variable; it does not create the array. This global variable initially contains <code>null</code>, meaning it does not yet refer to an array. <code>new int[5]</code> creates five integer elements, all initially 0. The two assignments change selected elements, so the output is 12, 0, 30.</p>
+<p>Keep the brackets straight: in <code>new int[5]</code>, 5 is the <strong>length</strong>; in <code>numbers[4]</code>, 4 is an <strong>index</strong>. An array's length is fixed after creation, although its element values can change.</p>
+<p>You can combine declaration and creation: <code>int[] numbers = new int[5];</code>. The same pattern works for other types, such as <code>float[]</code>, <code>boolean[]</code>, and <code>color[]</code>.</p>
+</section><section><h2>4. Visit the Elements with a Loop</h2>
+<pre><code>void setup() {
+  int[] numbers = {3, 7, 2, 9, 5};
 
-void draw() {
-  background(245);
-  myBall.move();
-  myBall.display();
-}
-
-class Ball {
-  float x;
-  float y;
-  float speed;
-
-  Ball() {
-    x = 50;
-    y = 200;
-    speed = 2;
-  }
-
-  void move() {
-    x += speed;
-    if (x &gt; width + 10) {
-      x = -10;
-    }
-  }
-
-  void display() {
-    noStroke();
-    fill(40, 100, 200);
-    ellipse(x, y, 20, 20);   // diameter 20, so radius 10
+  for (int i = 0; i &lt; numbers.length; i++) {
+    println(&quot;Index:&quot;, i, &quot;Value:&quot;, numbers[i]);
   }
 }</code></pre>
-  <h3>Read the sketch in order</h3>
-  <ol>
-    <li><code>Ball myBall;</code> declares a variable that can refer to a Ball. It does not create the object yet.</li>
-    <li><code>setup()</code> runs once. After setting the canvas size, <code>new Ball()</code> creates an object, runs its constructor, and returns a reference stored in <code>myBall</code>.</li>
-    <li>The constructor initializes that object's <code>x</code>, <code>y</code>, and <code>speed</code>.</li>
-    <li><code>draw()</code> repeats. It clears the previous frame, changes the object's position, and draws the object at its new position.</li>
-  </ol>
-  <p><code>myBall.move()</code> means “call the move method on the object referred to by myBall.” This is <strong>dot syntax</strong>: <code>object.method()</code>. Inside that method, <code>x</code> and <code>speed</code> belong to that object.</p>
-  <p>Notice the difference in form: <code>myBall.move()</code> asks one particular object to run its method, while a plain function call like <code>background(245)</code> belongs to the sketch as a whole.</p>
-  <p>The ball wraps to the left after it passes the right edge. Its radius is 10 pixels, so the boundary check allows the whole ball to leave before resetting it.</p>
-  <div class="callout note"><strong>Why create the object in setup()?</strong> An object created inside <code>draw()</code> on every frame would repeatedly restart at its initial position. Create it once, then update it repeatedly.</div>
-  <h3>Predict, Run, Explain</h3>
-  <ul>
-    <li>What changes if you set the constructor's <code>speed</code> to 4?</li>
-    <li>What happens if you remove <code>myBall.move()</code>?</li>
-    <li>What happens if you remove <code>background(245)</code> from <code>draw()</code>?</li>
-  </ul>
-</section>
-<section>
-  <h2>3. Constructors and Methods</h2>
-  <p>A <strong>constructor</strong> runs when you create an object with <code>new</code>. Its name must exactly match the class name, including capitalization, and it has <strong>no return type—not even void</strong>. A regular method declares a return type; <code>void</code> means that it returns no value.</p>
-  <table>
-    <thead><tr><th scope="col">Feature</th><th scope="col">Constructor</th><th scope="col">Regular method</th></tr></thead>
-    <tbody>
-      <tr><th scope="row">Purpose in our sketch</th><td>Initialize state</td><td>Update state or display the object</td></tr>
-      <tr><th scope="row">Declaration</th><td><code>Ball() { ... }</code></td><td><code>void move() { ... }</code></td></tr>
-      <tr><th scope="row">Return type</th><td>None</td><td>Required, such as <code>void</code></td></tr>
-      <tr><th scope="row">How used</th><td><code>new Ball()</code></td><td><code>myBall.move()</code></td></tr>
-    </tbody>
-  </table>
-  <p>We will see a constructor that takes formal parameters in the next section.</p>
-  <p>Common errors: <code>void Ball()</code> declares a method instead of a constructor; <code>myBall.Ball()</code> does not create an object; calling <code>myBall.move()</code> before assigning an object to <code>myBall</code> causes an error.</p>
-</section>
-<section>
-  <h2>4. A Parameterized Constructor</h2>
-  <p>The first constructor gives every new Ball the same starting values. A <strong>constructor with formal parameters</strong> lets the caller choose those values. A <strong>formal parameter</strong> is a named input in the constructor or method declaration; an <strong>actual parameter</strong> is a value supplied in a call.</p>
-  <!-- CHANGE: Replaced the "parameter/argument" sentence with the formal/actual terminology used in Lesson 9 (functions). -->
-  <p>In <code>new Ball(50, 120, 2)</code>, the actual parameters are passed to the formal parameters <code>startX</code>, <code>startY</code>, and <code>startSpeed</code>, in that order. The constructor copies them into the object's instance variables. The formal parameters exist only during the constructor call; the instance variables retain the values afterward.</p>
-  <h3>Second Complete Sketch: Two Independent Objects</h3>
-  <p>Replace your sketch with the following code. Both objects use the same class and methods, but start in different places and move at different speeds. Click the canvas to stop only the first ball.</p>
-<pre><code>Ball firstBall;
-Ball secondBall;
+<p>The control variable <code>i</code> visits indices 0, 1, 2, 3, and 4. <code>numbers[i]</code> selects the corresponding element. <code>numbers.length</code> is the number of elements, not the last index. Write it without parentheses.</p>
+<p>The last valid index is <code>numbers.length - 1</code>. Using <code>i &lt;= numbers.length</code> would eventually try to access <code>numbers[5]</code>, which does not exist. Processing reports an <code>ArrayIndexOutOfBoundsException</code>. Negative indices are invalid too.</p>
+<p><strong>Predict:</strong> what changes if the loop starts at 1? What changes if its update is <code>i = i + 2</code>?</p>
+<p>A loop can also assign values. Inside <code>setup()</code>, after creating an array, this fragment fills it:</p>
+<pre><code>for (int i = 0; i &lt; numbers.length; i++) {
+  numbers[i] = 10 + i;
+}</code></pre>
+<p>The five elements become 10, 11, 12, 13, and 14. <code>i</code> selects the element; the expression on the right calculates its new value.</p></section>
+<section><h2>5. Drawing from Stored Values</h2>
+<p>This complete sketch uses stored x coordinates. Unlike calculating evenly spaced positions, an array lets you remember an irregular arrangement.</p>
+<pre><code>int[] xPositions = {35, 95, 180, 220, 330};
 
 void setup() {
-  size(600, 400);
-  firstBall = new Ball(50, 120, 2);
-  secondBall = new Ball(300, 280, 4);
-}
-
-void draw() {
-  background(245);
-  firstBall.move();
-  firstBall.display();
-  secondBall.move();
-  secondBall.display();
-}
-
-void mousePressed() {
-  firstBall.speed = 0;
-}
-
-class Ball {
-  float x;
-  float y;
-  float speed;
-
-  Ball(float startX, float startY, float startSpeed) {
-    x = startX;
-    y = startY;
-    speed = startSpeed;
-  }
-
-  void move() {
-    x += speed;
-    if (x &gt; width + 10) {
-      x = -10;
-    }
-  }
-
-  void display() {
-    noStroke();
-    fill(40, 100, 200);
-    ellipse(x, y, 20, 20);
+  size(400, 200);
+  background(240);
+  for (int i = 0; i &lt; xPositions.length; i++) {
+    ellipse(xPositions[i], 100, 24, 24);
   }
 }</code></pre>
-  <p>This version replaces <code>Ball()</code> with a constructor that requires three formal parameters. A call to <code>new Ball()</code> will no longer match the constructor in this class.</p>
-  <p>In fact, Processing will report a compile error such as <em>“The constructor Ball() is undefined.”</em> Here is the precise rule: Java automatically supplies a no-argument constructor only when you define <em>no</em> constructor of your own. Once you write a constructor with formal parameters, that automatic one no longer exists, so every call to <code>new Ball(...)</code> must pass the required actual parameters.</p>
-  <h3>Independent State</h3>
-  <p>Each <code>new Ball(...)</code> creates a separate object. Updating <code>firstBall.x</code> or setting <code>firstBall.speed</code> does not change the second object's variables. Both objects still need their own method calls in <code>draw()</code>.</p>
-  <p>By contrast, assigning <code>secondBall = firstBall;</code> would make both variables refer to the same object; it would not make a copy. This statement is an explanation only—do not add it to the two-object sketch.</p>
-    <div class="callout note"><strong>Direct field access and a look ahead.</strong> In <code>mousePressed()</code> we changed <code>firstBall.speed</code> directly from outside the class. That works. It would even work if <code>speed</code> were marked <code>private</code>, because in Processing every class you write in a <code>.pde</code> tab is compiled as a nested class inside the sketch, and Java lets the enclosing sketch class reach a nested class's private members. The <code>private</code> keyword only blocks access from genuinely separate classes—which is why it matters more once you move a class into its own <code>.java</code> file. For this assignment, direct field access is fine; larger programs usually add methods such as <code>stop()</code> so that state changes are requested in one clear place.</div>
-  <h3>A Note About <code>this</code></h3>
-  <p>Our formal parameter names differ from the instance variable names, which makes assignments easy to read. You may also see a constructor use the same names for both. In that case, <code>this.x = x;</code> means “store the formal parameter x in this object's instance variable x.” You do not need that naming style for this assignment.</p>
-</section>
-<section>
-  <h2>5. Check Your Understanding</h2>
-  <ol>
-    <li>In the second sketch, how many classes are defined? How many Ball objects are created?</li>
-    <li>Which variables describe each object's state? Which methods change or display that state?</li>
-    <li>Why does clicking stop only the first ball?</li>
-    <li>Why do we put creation in <code>setup()</code> and repeated method calls in <code>draw()</code>?</li>
-    <li>How would you create a third Ball with a different starting position and speed?</li>
-  </ol>
-  <details>
-    <summary>Show suggested answers</summary>
-    <ol>
-      <li>One class (<code>Ball</code>) is defined; two Ball objects are created (<code>firstBall</code> and <code>secondBall</code>).</li>
-      <li>Each object's state is <code>x</code>, <code>y</code>, and <code>speed</code>. <code>move()</code> changes <code>x</code>; <code>display()</code> reads the state to draw the ball.</li>
-      <li><code>mousePressed()</code> sets only <code>firstBall.speed = 0</code>; it never touches <code>secondBall</code>, whose speed stays 4.</li>
-      <li>Creating an object once in <code>setup()</code> preserves its state across frames. Repeated calls in <code>draw()</code> then update and redraw that same object instead of restarting it.</li>
-      <li>Declare a third variable, call <code>new Ball(...)</code> with new actual parameters in <code>setup()</code>, and add <code>thirdBall.move();</code> and <code>thirdBall.display();</code> to <code>draw()</code>.</li>
-    </ol>
-  </details>
-  <p>Use class names beginning with a capital letter, such as <code>Firefly</code>. Use camelCase for variables and methods, such as <code>glowAmount</code> and <code>updateGlow()</code>.</p>
-</section>
-<section id="assignment">
-  <h2>Programming Assignment: Give It a Life</h2>
-  <p>A sleepy robot. A dramatic houseplant. A star with stage fright. Invent something that has a look, a little personality, and something it <em>does</em>—then build a class for it.</p>
-  <p>Put at least <strong>two objects</strong> in your sketch. They come from the same class, but different starting values should give them different lives. Maybe one plant grows faster, one robot blinks nervously, or one battery runs out before the other.</p>
-
-  <h3>The Essentials</h3>
-  <ul>
-    <li><strong>Your own class</strong> with at least three meaningful instance variables and a parameterized constructor that initializes them.</li>
-    <li>A <strong>display method</strong> and a separate <strong>behavior method</strong> that changes the object's state in a visible way.</li>
-    <li><strong>Two independent objects</strong>, created with separate <code>new</code> calls in <code>setup()</code> and brought to life through method calls in <code>draw()</code>.</li>
-  </ul>
-  <p><strong>The catch:</strong> a Ball with a new name or a different shape is still the lecture example. Give your creation behavior that fits what it is. No inheritance needed.</p>
-
-  <h3>Before You Code</h3>
-  <p>Jot a few lines at the top of your sketch: What are you making? What three things does each object need to remember? What will it do?</p>
-
-  <h3>Take It for a Test Drive</h3>
-  <p>Run it long enough to see what happens at its limits. Change or pause one object's behavior and check that the other keeps doing its own thing. Leave a brief comment about what you tested and anything you fixed.</p>
-
-  <h3>Turn It In</h3>
-  <p>Submit your complete Processing sketch (all <code>.pde</code> tabs), with your short planning and testing comments, plus a screenshot showing both objects.</p>
-  <p><strong>Want an encore?</strong> Make one object react to a click, add a reset, or introduce a third object with a very different personality.</p>
-</section>
-
-    <section>
-      <h2>Summary</h2>
-      <p>A class bundles <strong>state</strong> (instance variables) with <strong>behavior</strong> (methods), and a constructor sets each object's initial state. Creating objects with <code>new</code> and calling their methods gives you independent, reusable pieces of behavior—the core idea behind this lesson and the foundation for everything that follows.</p>
-    </section>
-
+<p><strong>Try it:</strong> change one array element. Which circle moves? Why is <code>ellipse(i, 100, 24, 24)</code> different from the drawing statement above?</p>
+<p>For animation, declare arrays outside the functions so their values persist between frames. Create and initialize them in <code>setup()</code>; then use a loop in <code>draw()</code> to update and display the elements. Recreating them on every frame would discard the previous values.</p></section>
+<section><h2>6. One Index Can Describe One Ball</h2>
+<p>To manage several balls, use arrays for their properties. For example, <code>xPositions[i]</code>, <code>yPositions[i]</code>, and <code>diameters[i]</code> all describe ball <code>i</code>. These are <strong>parallel arrays</strong>: they have matching lengths and use the same index to keep related values together.</p>
+<p>An index selects a ball; the value in its position array tells you where that ball is. Updating ball 0 should not overwrite ball 1's position.</p>
+<p>You already wrote the movement and boundary checks for one ball. The mini-lab asks you to adapt that work to arrays; the lesson does not provide the completed many-ball sketch.</p></section>
+<section><h2>7. Arrays and Functions: A Different Kind of Copy</h2>
+<p>An array variable stores a reference to an array. Assigning it to another array variable copies the reference, not all the elements:</p>
+<pre><code>void setup() {
+  int[] a = {4, 8, 12};
+  int[] b = a;
+  b[0] = 99;
+  println(a[0]);
+}</code></pre>
+<p>This prints 99 because <code>a</code> and <code>b</code> refer to the same array. Draw two arrows pointing to the same row of boxes.</p>
+<p>Likewise, when an array is passed to a function, its parameter refers to the same array. Changing an element through that parameter changes the shared array. This differs from changing a separate <code>int</code> parameter in Lesson 8. Assigning a different array to the parameter itself does not redirect the caller’s variable.</p></section>
+<section><h2>Practice</h2><ul><li><strong>Everyone:</strong> <a href="../assignments/minilab-many-balls-arrays.html">Mini-Lab: Many Bouncing Balls</a>.</li><li><strong>Math/CS majors:</strong> also complete <a href="../assignments/progassignment8.html">Programming Assignment 8: Array Practice</a>. Optional extra credit for other students.</li></ul></section>
     <p class="back-to-top">
   <a href="#top">↑ Back to top</a>
 </p>
@@ -229,7 +96,6 @@ class Ball {
   <div id="footer-placeholder"></div>
 
   <script>
- 
   const siteRoot = window.location.hostname.endsWith("github.io")
     ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
     : "/";
@@ -249,11 +115,7 @@ class Ball {
         link.href = `${siteRoot}${link.dataset.path}`;
       });
     })
-    .catch(error => {
-      console.error("Navigation load failed:", error);
-      document.getElementById("navigation-placeholder").textContent =
-        "Navigation could not be loaded. Open this page through a local server or GitHub Pages.";
-    });
+    .catch(error => console.error("Navigation load failed:", error));
 
   fetch(`${siteRoot}assets/includes/footer.html`)
     .then(response => {
@@ -265,11 +127,7 @@ class Ball {
     .then(html => {
       document.getElementById("footer-placeholder").innerHTML = html;
     })
-    .catch(error => {
-      console.error("Footer load failed:", error);
-      document.getElementById("footer-placeholder").textContent =
-        "Footer could not be loaded. Open this page through a local server or GitHub Pages.";
-    });
+    .catch(error => console.error("Footer load failed:", error));
 </script>
 
 </body>

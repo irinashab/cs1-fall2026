@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 15: Strings and Typography">
+  <title>CS1 – Lesson 15: Strings and Typography</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 15: Strings and Typography</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Text Is Data Too</h2><p>A <strong>String</strong> represents a sequence of characters. Write a string literal in double quotes, such as <code>"Hello"</code>. A String is an object; a variable of type String refers to it.</p><pre><code>// Fragments: try inside setup().
+String name = &quot;Ada&quot;;
+String greeting = &quot;Hello, &quot; + name;
+println(greeting);
+
+char initial = &#x27;A&#x27;;</code></pre>
+<p><code>+</code> joins strings: this is <strong>concatenation</strong>. A <code>char</code> holds one character and uses single quotes, as in <code>'A'</code>. This is why an event handler can test <code>key == 'r'</code>. That is a character comparison; comparing String contents uses a different operation.</p></section>
+<section><h2>2. Same Text or Same Object?</h2><p>Use <code>.equals()</code> to compare the text in two strings. With objects, <code>==</code> tests whether the references identify the same object.</p><p>Run this complete sketch:</p><pre><code>void setup() {
+  String a = &quot;Hello&quot;;
+  String b = new String(&quot;Hello&quot;);
+
+  println(a == b);
+  println(a.equals(b));
+}</code></pre>
+<p>The first line prints false, and the second true. Here <code>new String("Hello")</code> deliberately creates a separate String object. Both objects contain the same text.</p><p>Java reuses identical string literals, so examples such as <code>String a = "Hello";</code> and <code>String b = "Hello";</code> can make <code>==</code> look like a text comparison. It is still a reference comparison.</p><p><code>.equals()</code> is case-sensitive: <code>"Hello".equals("hello")</code> is false. Both variables in our example refer to strings; calling a method through a null reference would be an error.</p></section>
+<section><h2>3. Positions Within a String</h2><pre><code>void setup() {
+  String word = &quot;Processing&quot;;
+  println(word.length());
+  println(word.charAt(0));
+  println(word.substring(0, 4));
+}</code></pre>
+<p>This prints 10, P, and Proc. For these words, the first character is at index 0 and the last at <code>word.length() - 1</code>. <code>substring(start, end)</code> includes the start index but excludes the end index; <code>substring(start)</code> continues to the end.</p><table><thead><tr><th scope="col">Expression</th><th scope="col">What it gives</th></tr></thead><tbody><tr><td><code>word.length()</code></td><td>The string length; parentheses are required.</td></tr><tr><td><code>word.charAt(i)</code></td><td>The character at index i.</td></tr><tr><td><code>word.substring(0, 4)</code></td><td>A string containing positions 0, 1, 2, and 3.</td></tr><tr><td><code>letters.length</code></td><td>The length of an array named letters; no parentheses.</td></tr></tbody></table>
+<p>Check the bounds before calling <code>charAt()</code>: index <code>word.length()</code> is already past the end. An empty string, <code>""</code>, has length zero and no valid character index. We use simple Latin letters in these examples; some Unicode characters need more than one Java char.</p></section>
+<section><h2>4. Strings Are Immutable</h2><p><strong>Immutable</strong> means that a String object's text cannot be edited in place. A variable can refer to a different string, and operations such as <code>replace()</code> return a result string rather than editing the original.</p><pre><code>void setup() {
+  String typo = &quot;I liek Processing&quot;;
+  typo.replace(&quot;liek&quot;, &quot;like&quot;);
+  println(typo);
+
+  typo = typo.replace(&quot;liek&quot;, &quot;like&quot;);
+  println(typo);
+}</code></pre>
+<p>The first print still contains the typo: the replacement result was discarded. The assignment saves the corrected result in <code>typo</code>, so the second print reads “I like Processing”. The original String object was not edited.</p><p>You can also combine substrings with <code>+</code>. For example, <code>"Helo"</code> can become <code>"Hello"</code> by joining the first three characters, another l, and the remaining characters.</p><p><strong>Connect to memory:</strong> if two variables refer to the same string, assigning a replacement result to one variable does not redirect the other variable. This differs from modifying an element of a shared array.</p></section>
+<section><h2>5. Draw the Text</h2><p><strong>Typography</strong> concerns the visual presentation of text: typeface, size, spacing, and arrangement. This complete sketch needs no external font file:</p><pre><code>PFont font;
+String message = &quot;Hello, Processing!&quot;;
+
+void setup() {
+  size(600, 300);
+  font = createFont(&quot;SansSerif&quot;, 32);
+  textFont(font);
+  textAlign(CENTER, CENTER);
+}
+
+void draw() {
+  background(245);
+  fill(30);
+  text(message, width/2, height/2);
+}</code></pre>
+<p><code>createFont()</code> creates a PFont using the requested font; SansSerif is a logical font whose appearance can vary across systems. Load it once in <code>setup()</code>. <code>textFont()</code> selects it, <code>textSize()</code> can change the size, and <code>fill()</code> sets the text color.</p><p><code>textAlign(CENTER, CENTER)</code> places the text around the supplied point. With the default <code>LEFT, BASELINE</code> alignment, x is the left edge and y is the baseline on which the letters sit—not the top of a text box.</p><p><strong>Try it:</strong> change alignment, size, and color one at a time. What changes if you put the message at <code>mouseX, mouseY</code>? <code>textWidth(message)</code> returns the text's width using the current font and size.</p></section>
+<section><h2>6. One Letter at a Time: Flexibility</h2><p><code>word.toCharArray()</code> creates a character array from a string. Draw each element separately to control its position and rotation. Run this sketch separately and move the mouse from left to right:</p><pre><code>String word = &quot;Flexibility&quot;;
+char[] letters;
+PFont font;
+
+void setup() {
+  size(700, 450);
+  font = createFont(&quot;SansSerif&quot;, 40);
+  textFont(font);
+  textAlign(LEFT, BASELINE);
+  letters = word.toCharArray();
+}
+
+void draw() {
+  background(245);
+  fill(30);
+  float bend = map(constrain(mouseX, 0, width),
+                   0, width, -PI/30, PI/30);
+
+  pushMatrix();
+  translate(80, height/2);
+  for (int i = 0; i &lt; letters.length; i++) {
+    text(letters[i], 0, 0);
+    translate(textWidth(letters[i]), 0);
+    rotate(bend);
+  }
+  popMatrix();
+}</code></pre>
+<p>The loop draws one character, moves the origin by that character's width, then turns the coordinate system for the next character. Each turn builds on the earlier turns, bending the word. At the horizontal center, the bend is zero and the word is straight.</p><p><code>pushMatrix()</code> and <code>popMatrix()</code> keep these transformations from affecting later drawing. The string itself stays unchanged: we are changing where and how its characters are drawn. The character array is a separate object.</p><p><strong>Predict:</strong> what happens if <code>rotate(bend)</code> moves outside the loop? Why does using the same fixed spacing for every letter look different from <code>textWidth()</code>?</p></section>
+<section><h2>Check Your Understanding</h2><ul><li>How do <code>"A"</code> and <code>'A'</code> differ?</li><li>Why can two strings contain the same text while <code>==</code> is false?</li><li>Why does calling <code>replace()</code> without saving its result leave the variable's text unchanged?</li><li>How do <code>word.length()</code> and <code>letters.length</code> differ?</li><li>Does rotating a letter change the String object?</li></ul><p><a href="../assignments/progassignment14.html">Programming Assignment 14: Strings and Typography</a> · <a href="../code-examples/lesson15-strings.zip" download>Download the three complete examples</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

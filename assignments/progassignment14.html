@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 14: Strings and Typography">
+  <title>CS1 – Programming Assignment 14: Strings and Typography</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 14: Strings and Typography</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Compare and Explain</h2><p>Create two separate String objects containing the same text. Compare them using both <code>==</code> and <code>.equals()</code>. Predict the results before running, and explain the difference in comments.</p><h2>2. Fix the Text</h2><p>Use <code>substring()</code> and concatenation to turn <code>"Helo"</code> into <code>"Hello"</code>. In a second example, use <code>replace()</code> to repair a typo of your choice. Print the original and corrected strings.</p><p>Use a second variable to keep the original text. Explain why saving the replacement result does not edit that original String object.</p><h2>3. Visit the Characters</h2><p>Choose a word and use a loop to print each character with its index. Use <code>charAt()</code> and <code>length()</code>. Test a one-letter word and the empty string as well as your original word; your loop should handle all three without an index error.</p><h2>4. Typography Experiment</h2><p>Choose a short word or phrase and draw its letters individually. Make the mouse or keyboard change their arrangement, spacing, rotation, or motion. Start from the Flexibility example if useful, but make a meaningful change to how the text behaves.</p><p>Keep the text readable in at least one state. Use the current font's measurements where appropriate and explain one decision about alignment or spacing. No downloaded font or media is required.</p><h2>Optional</h2><p>Let the person running your sketch choose between two words. If you store the letters in an array, remember to rebuild that array when the selected word changes.</p><h2>Submission</h2><p>Submit your sketch folders together as one ZIP through Brightspace. Include your name, short explanation comments, and a screenshot of the typography experiment. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson15.html">Back to Lesson 15</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

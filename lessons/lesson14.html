@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 14: PVectors and Motion">
+  <title>CS1 – Lesson 14: PVectors and Motion</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 14: PVectors and Motion</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. What Does a Vector Represent?</h2><p>A vector has <strong>direction and magnitude</strong> (length). In 2D, we describe it using two components: how much to move horizontally and vertically. The vector (3, −2) means three units right and two units up in Processing's coordinate system.</p><p><code>PVector</code> is a Processing class that stores x, y, and z components and provides methods for working with them. With two constructor arguments, z starts at 0. We will begin in 2D; vectors do not require the P3D renderer or an additional library.</p><pre><code>// Fragments: use inside a function to try them.
+PVector position = new PVector(100, 200);
+PVector velocity = new PVector(2, -1);
+println(position.x, position.y);</code></pre>
+<p>The numbers do not determine the vector's role. We use one vector to represent a position relative to the origin and another for a change in position. Meaningful variable names tell us which is which.</p></section>
+<section><h2>2. Addition Combines Changes</h2><p>Vector addition adds matching components: (100, 200) + (2, −1) = (102, 199).</p><pre><code>position.add(velocity);</code></pre>
+<p>This changes <code>position</code>. In 2D it performs the same component updates as:</p><pre><code>position.x = position.x + velocity.x;
+position.y = position.y + velocity.y;</code></pre>
+<p>Geometrically, put the second arrow's tail at the first arrow's tip. The sum goes from the first arrow's starting point to the final tip. Addition does not add the lengths alone; the directions matter too.</p></section>
+<section><h2>3. A Complete Motion Sketch</h2><p>Run this sketch in Processing Java mode. It moves at a constant velocity and wraps around after leaving the canvas.</p><pre><code>PVector position;
+PVector velocity;
+float radius = 12;
+
+void setup() {
+  size(600, 400);
+  position = new PVector(80, 80);
+  velocity = new PVector(2, 1);
+}
+
+void draw() {
+  background(245);
+  position.add(velocity);
+
+  if (position.x &gt; width + radius) position.x = -radius;
+  if (position.x &lt; -radius) position.x = width + radius;
+  if (position.y &gt; height + radius) position.y = -radius;
+  if (position.y &lt; -radius) position.y = height + radius;
+
+  fill(40, 120, 200);
+  ellipse(position.x, position.y, radius * 2, radius * 2);
+}</code></pre>
+<p>The velocity (2, 1) moves the circle two pixels right and one down per frame. Its <strong>speed</strong> is the magnitude of that velocity, not either component alone. Changing the frame rate changes the motion per second; these examples use per-frame updates.</p><p>The position and velocity objects are created once in <code>setup()</code>. Creating a new starting position on every frame would erase the remembered movement.</p><p><strong>Try it:</strong> use velocity (−2, 1), then (0, −3). Predict the direction before running.</p></section>
+<section><h2>4. Subtraction Finds “From Here to There”</h2><p>If your position is (50, 40) and the target is (150, 100), the displacement toward the target is (150 − 50, 100 − 40) = (100, 60).</p>
+<figure><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 570 230" role="img" aria-labelledby="direction-title direction-desc" style="width:100%;max-width:760px;height:auto"><title id="direction-title">Displacement from a position to a target</title><desc id="direction-desc">An arrow goes right and down from position (50, 40) to target (150, 100), representing target minus position, or (100, 60).</desc><g fill="#172b3a" font-family="Arial,sans-serif"><circle cx="100" cy="60" r="5"/><circle cx="400" cy="170" r="5"/><path d="M100 60 L400 170 M386 156 L400 170 L380 172" fill="none" stroke="#172b3a" stroke-width="3"/><text x="18" y="30" font-size="18">position (50, 40)</text><text x="335" y="208" font-size="18">target (150, 100)</text><text x="230" y="90" font-size="18">displacement (100, 60)</text></g></svg><figcaption>Positive y points down in Processing, so this direction goes right and down.</figcaption></figure>
+<pre><code>// Fragment inside a function:
+PVector position = new PVector(50, 40);
+PVector target = new PVector(150, 100);
+PVector direction = PVector.sub(target, position);</code></pre>
+<p>The order matters: <strong>target minus position</strong> points toward the target. Reversing the subtraction points away.</p><p>Keep these two forms distinct:</p><ul><li><code>target.sub(position)</code> changes target itself.</li><li><code>PVector.sub(target, position)</code> creates and returns a new vector, leaving both inputs unchanged.</li></ul><p>We use the second form when we need a direction without changing either position.</p></section>
+<section><h2>5. Magnitude, Direction, and Scale</h2><p>The magnitude of (x, y) is √(x² + y²). For example, (3, 4) has length 5.</p><pre><code>void setup() {
+  PVector v = new PVector(3, 4);
+  println(v.mag());
+  v.normalize();
+  println(v.x, v.y);
+  v.mult(2);
+  println(v.x, v.y);
+}</code></pre>
+<p><code>mag()</code> returns the length without changing the vector. <code>normalize()</code> changes a nonzero vector to length 1 while preserving its direction: (3, 4) becomes approximately (0.6, 0.8). <code>mult(2)</code> then gives (1.2, 1.6), with length 2. A zero vector stays zero when normalized; it has no direction to preserve.</p><p>This separates <em>which way</em> from <em>how much</em>. Without normalization, the displacement toward a faraway target is longer than the displacement toward a nearby one.</p><p><code>limit(maxSpeed)</code> reduces a vector's magnitude only if it exceeds the limit. It does not force a slower vector to that speed, and it does not limit x and y independently.</p></section>
+<section><h2>6. Acceleration Changes Velocity</h2><p><strong>Position</strong> tells us where the object is. <strong>Velocity</strong> tells us how position changes per frame. <strong>Acceleration</strong> tells us how velocity changes per frame. The update order is:</p><pre><code>velocity.add(acceleration);
+velocity.limit(maxSpeed); // Optional speed cap.
+position.add(velocity);</code></pre>
+<p>For example, if velocity is (1, 0) and acceleration is (0, 0.08), the next velocity is (1, 0.08). On the following update it becomes (1, 0.16), before any speed cap takes effect.</p><p>This complete sketch puts the motion inside a class. Its downward acceleration is a simple gravity-like model; the speed cap is a design choice, not a full physical simulation.</p><pre><code>Mover mover;
+
+void setup() {
+  size(600, 400);
+  mover = new Mover(80, 30);
+}
+
+void draw() {
+  background(245);
+  mover.update();
+  mover.display();
+}
+
+class Mover {
+  PVector position;
+  PVector velocity;
+  PVector acceleration;
+  float radius = 12;
+
+  Mover(float x, float y) {
+    position = new PVector(x, y);
+    velocity = new PVector(1, 0);
+    acceleration = new PVector(0, 0.08);
+  }
+
+  void update() {
+    velocity.add(acceleration);
+    velocity.limit(6);
+    position.add(velocity);
+
+    if (position.y &gt; height + radius) {
+      position.set(80, -radius);
+      velocity.set(1, 0);
+    }
+  }
+
+  void display() {
+    fill(220, 120, 50);
+    ellipse(position.x, position.y, radius * 2, radius * 2);
+  }
+}</code></pre>
+<p><code>set(x, y)</code> replaces the components of an existing PVector. Here it resets the position and velocity when the mover leaves the bottom. Acceleration remains constant, so it is added again on every update.</p><p><strong>Predict:</strong> how does positive vertical acceleration affect upward motion with a negative y velocity? Can acceleration change direction as well as speed?</p></section>
+<section><h2>7. Remember: PVectors Are Objects</h2><pre><code>// Fragment inside a function:
+PVector a = new PVector(3, 4);
+PVector b = a;
+b.mult(2);
+println(a.x, a.y);</code></pre>
+<p>This prints 6 and 8: a and b refer to the same object. To make an independent vector with the same components, use <code>PVector b = a.copy();</code> instead. Draw two arrows to one object for the first version, and two separate objects for the copy version.</p><p>Methods such as <code>add()</code>, <code>normalize()</code>, and <code>mult()</code> in the forms above change the object they are called on. Check what a method changes before using it in a calculation.</p></section>
+<section><h2>Where You Can Take This</h2><p>Particles, chasing characters, and flocking can all use position, velocity, and acceleration vectors. Flocking combines avoiding nearby neighbors, matching their movement, and moving toward their group. It is a possible project extension, not a required part of this lesson.</p><p>For orientation, <code>velocity.heading()</code> returns the vector's 2D direction as an angle in radians. A triangle drawn pointing right can be rotated by that angle to face its motion.</p><p><a href="../assignments/progassignment13.html">Programming Assignment 13: Vectors and Motion</a> · <a href="../code-examples/lesson14-pvectors.zip" download>Download the two motion examples</a></p><p>Further reading: <a href="https://processing.org/tutorials/pvector/">Daniel Shiffman's Processing PVector tutorial</a>.</p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

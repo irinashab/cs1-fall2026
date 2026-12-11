@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 11: Three Big Words in OOP">
+  <title>CS1 – Lesson 11: Three Big Words in OOP</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 11: Three Big Words in OOP</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>Three Ideas, Three Questions</h2><ul><li><strong>Inheritance:</strong> what can a more specific class reuse from a general one?</li><li><strong>Polymorphism:</strong> how can the same method call produce different behavior for different objects?</li><li><strong>Encapsulation:</strong> how does an object control the changes to its state?</li></ul></section>
+<section><h2>1. Inheritance: An “Is a” Relationship</h2><p>A Cow <em>is an</em> Animal. We can put shared position data and movement in an <strong>Animal superclass</strong>, then define Cow and Pig as <strong>subclasses</strong>. The keyword <code>extends</code> establishes that relationship.</p><p>Inheritance fits when a specialized object can be used as the more general type. It is more than a way to copy code. A farm <em>has</em> animals; that does not make a farm a subclass of Animal.</p>
+<h3>A Complete Farm Sketch</h3><p>Run this separately in Processing Java mode. It displays words, not actual audio. Click to move all three labels to the right.</p><pre><code>Animal[] animals;
+
+void setup() {
+  size(600, 300);
+  textSize(22);
+  animals = new Animal[3];
+  animals[0] = new Animal(40, 60);
+  animals[1] = new Cow(40, 140);
+  animals[2] = new Pig(40, 220);
+}
+
+void draw() {
+  background(245);
+  fill(0);
+  for (int i = 0; i &lt; animals.length; i++) {
+    animals[i].display();
+  }
+}
+
+void mousePressed() {
+  for (int i = 0; i &lt; animals.length; i++) {
+    animals[i].moveBy(10);
+  }
+}
+
+class Animal {
+  float x, y;
+
+  Animal(float startX, float startY) {
+    x = startX;
+    y = startY;
+  }
+
+  void moveBy(float amount) {
+    x += amount;
+  }
+
+  void display() {
+    text(&quot;An animal&quot;, x, y);
+  }
+}
+
+class Cow extends Animal {
+  Cow(float startX, float startY) {
+    super(startX, startY);
+  }
+
+  void display() {
+    text(&quot;Cow: moo!&quot;, x, y);
+  }
+}
+
+class Pig extends Animal {
+  Pig(float startX, float startY) {
+    super(startX, startY);
+  }
+
+  void display() {
+    text(&quot;Pig: oink!&quot;, x, y);
+  }
+}</code></pre>
+<p>Cow and Pig reuse the position fields and <code>moveBy()</code> method. Each supplies a different <code>display()</code> method.</p></section>
+<section><h2>2. Constructors and super</h2><p>When <code>new Cow(40, 140)</code> creates an object, the Cow constructor calls <code>super(startX, startY)</code>. That runs the Animal constructor to initialize the inherited position. It initializes the Animal part of the same Cow object; it does not create a second object.</p><p>Constructors are not inherited. For these Processing sketches, put <code>super(...)</code> first in the subclass constructor. If omitted here, an implicit call to <code>super()</code> would fail because Animal has no constructor with an empty parameter list.</p></section>
+<section><h2>3. Override or Extend a Method</h2><p>When Cow defines <code>void display()</code> with the same signature as Animal's method, it <strong>overrides</strong> that method. Calling display on a Cow uses Cow's version. This differs from overloading, which uses the same name with different parameter types or counts.</p><p>An override can also call the superclass version to build on it. To try that, replace Cow's display method with:</p><pre><code>void display() {
+  super.display();
+  text(&quot;Moo!&quot;, x, y + 25);
+}</code></pre>
+<p><code>super.display()</code> runs Animal's display method on this object, then Cow adds its own text. Calling <code>display()</code> without <code>super.</code> from inside this override would call the override again.</p><p><strong>Remember:</strong> <code>super(...)</code> calls a superclass constructor; <code>super.methodName(...)</code> calls a superclass method.</p></section>
+<section><h2>4. Polymorphism: Same Call, Different Response</h2><p>Look again at <code>animals[i].display()</code>. The array contains Animal references, but the objects are an Animal, a Cow, and a Pig. A Cow or Pig can be stored there because each is an Animal.</p><p>The actual object determines which overridden display method runs. The loop needs no separate “if Cow” or “if Pig” test. That is <strong>polymorphism</strong>.</p><p>The variable's declared type still determines which methods the code can call. <code>Animal</code> declares <code>display()</code> and <code>moveBy()</code>, so both are available through an Animal reference.</p>
+<p><strong>Try it:</strong> add another subclass with its own display. What must change in the array setup? Does the drawing loop need to change?</p></section>
+<section><h2>5. Encapsulation: Control the State</h2><p>An object combines data with methods that use and change it. <strong>Encapsulation</strong> also means deciding which changes are allowed and providing methods that enforce those rules.</p>
+<h3>Bank Account: Meaningful Operations</h3><p>An account should accept deposits and withdrawals, reject invalid amounts, and prevent withdrawals that exceed the balance. Run this complete sketch separately and read the console:</p><pre><code>void setup() {
+  Account account = new Account(1234);
+  println(&quot;Starting balance:&quot;, account.getBalance());
+  account.deposit(20);
+  account.withdraw(10);
+  println(&quot;After transactions:&quot;, account.getBalance());
+  account.withdraw(1000);
+  println(&quot;After rejected withdrawal:&quot;, account.getBalance());
+}
+
+class Account {
+  private int accountNumber;
+  private float accountBalance;
+
+  Account(int number) {
+    accountNumber = number;
+    accountBalance = 50;
+  }
+
+  public int getAccountNumber() {
+    return accountNumber;
+  }
+
+  public float getBalance() {
+    return accountBalance;
+  }
+
+  public void deposit(float amount) {
+    if (amount &lt;= 0) {
+      println(&quot;Deposit must be positive.&quot;);
+    } else {
+      accountBalance += amount;
+    }
+  }
+
+  public void withdraw(float amount) {
+    float fee = 1.25;
+    if (amount &lt;= 0) {
+      println(&quot;Withdrawal must be positive.&quot;);
+    } else if (amount + fee &gt; accountBalance) {
+      println(&quot;Insufficient funds.&quot;);
+    } else {
+      accountBalance -= amount + fee;
+    }
+  }
+}</code></pre>
+<p>The starting balance is 50. After depositing 20 and withdrawing 10 plus the 1.25 fee, it is 58.75. The attempted withdrawal of 1,000 is rejected, so the balance stays unchanged.</p>
+<p><code>getBalance()</code> and <code>getAccountNumber()</code> let other code read information. There is no <code>setBalance()</code> that permits arbitrary changes, and no setter for changing the account number. Deposits and withdrawals express the operations the object allows.</p>
+<p>Using <code>float</code> keeps this teaching example simple; real financial software needs a representation that handles money without floating-point rounding errors.</p>
+<h3>Getters and Setters</h3><p>A <strong>getter</strong> returns information about an object. A <strong>setter</strong> requests a change to a value. Encapsulation does not mean adding a getter and setter for every field: provide the operations that make sense, with any checks they need.</p>
+<h3>Point: Keep Changes Inside the Window</h3><p>This second complete sketch makes the rule visible. Each Point is drawn as a circle of diameter 10. Its setters keep its center at least 5 pixels from each edge, so the whole circle remains inside the canvas. The constructor uses the same setters to check the starting position.</p><pre><code>Point p0, p1;
+
+void setup() {
+  size(500, 400);
+  p0 = new Point(width/2, height/2);
+  p1 = new Point(100, 100);
+}
+
+void draw() {
+  background(0);
+  p0.move(0, 1);
+  p1.move(2, 0);
+  p0.display(color(255));
+  p1.display(color(255, 80, 80));
+}
+
+void mousePressed() {
+  p0.setY(height/2);
+}
+
+class Point {
+  private float x, y;
+
+  Point(float startX, float startY) {
+    setX(startX);
+    setY(startY);
+  }
+
+  public float getX() {
+    return x;
+  }
+
+  public float getY() {
+    return y;
+  }
+
+  public void setX(float value) {
+    x = constrain(value, 5, width - 5);
+  }
+
+  public void setY(float value) {
+    y = constrain(value, 5, height - 5);
+  }
+
+  public void move(float dx, float dy) {
+    setX(x + dx);
+    setY(y + dy);
+  }
+
+  public void display(color c) {
+    noStroke();
+    fill(c);
+    ellipse(x, y, 10, 10);
+  }
+}</code></pre>
+<p>The white point moves down and the red point moves right, stopping at the boundaries. Clicking resets only the white point's vertical position. The rule “the whole point remains inside the window” is an <strong>invariant</strong>: a condition the object maintains.</p>
+<p>Compare these fragments, assuming <code>p0</code> exists:</p><pre><code>p0.setY(p0.getY() + 1); // Read a coordinate, then request a checked change.
+p0.move(0, 1);           // Express the operation directly. Do not add both lines.
+
+p0.y = height + 20;      // Bypasses the checks: an example of what to avoid.</code></pre>
+<p><code>move()</code> uses the setters, so it follows the same boundary rule. Try a negative starting coordinate or a very large movement amount. Does the invariant still hold?</p>
+<h3>Why Can a PDE Sketch Access a Private Field?</h3><p><code>private</code> restricts access according to Java's rules. Classes written in <code>.pde</code> tabs are nested inside the generated sketch class. Java permits private access within that enclosing top-level class, including its nested classes. Thus, the direct assignment to <code>p0.y</code> above may compile inside the sketch even though y is private. Moving Point to another <code>.pde</code> tab does not change this.</p><p>An unrelated top-level Java class cannot directly access those private fields. Use the object's methods anyway so its rules are applied consistently. Processing is not ignoring Java's private-access rules.</p></section>
+<section><h2>Check Your Understanding</h2><ul><li>Which state and method do Cow and Pig inherit?</li><li>What does the superclass constructor initialize?</li><li>Why does one drawing loop produce three different labels?</li><li>Why does Account provide deposit() and withdraw(), rather than an unrestricted setBalance()? What rule do Point's setters enforce?</li><li>How is “has an” different from “is an”?</li></ul>
+<p><a href="../assignments/progassignment10.html">Programming Assignment 10: Family Resemblance</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

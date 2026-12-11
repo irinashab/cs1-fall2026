@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 12: Images and Pixels">
+  <title>CS1 – Lesson 12: Images and Pixels</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 12: Images and Pixels</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. An Image Is a Grid of Colors</h2><p>In Lesson 4, you loaded an image and drew it with <code>image()</code>. Now we will read and change individual colors to make image filters. Arrays let us store the colors; loops let us visit the pixels; functions let us separate a color calculation from the rest of the sketch.</p>
+<p>A <strong>pixel</strong> is one picture element. Processing represents its color with a <code>color</code> value. The canvas has a built-in array named <code>pixels</code>; an image named <code>img</code> has its own array, <code>img.pixels</code>.</p></section>
+<section><h2>2. Load, Change, Update</h2><p>Before using the canvas array, call <code>loadPixels()</code>. After changing its elements, call <code>updatePixels()</code> to display those changes. Run this complete sketch in Processing Java mode:</p><pre><code>void setup() {
+  size(300, 200);
+  pixelDensity(1);
+  loadPixels();
+
+  for (int i = 0; i &lt; pixels.length; i++) {
+    pixels[i] = color(random(256));
+  }
+
+  updatePixels();
+}</code></pre>
+<p>Each element receives a random grayscale color. The picture is generated once in <code>setup()</code>. <code>pixelDensity(1)</code> makes one canvas coordinate correspond to one pixel-array element, including on high-density displays. Use that setting throughout this lesson.</p><p><strong>Try it:</strong> replace the random color with <code>color(0)</code>, then <code>color(255)</code>. What would change if the loop and its load/update calls ran inside <code>draw()</code>?</p></section>
+<section><h2>3. From (x, y) to an Array Index</h2><p>An image has rows and columns, but its pixel array is one-dimensional. It stores the first row, then the second, and so on. Here is a 4 × 3 grid labeled with array indices:</p><table><thead><tr><th scope="col"></th><th scope="col">x = 0</th><th scope="col">x = 1</th><th scope="col">x = 2</th><th scope="col">x = 3</th></tr></thead><tbody><tr><td>y = 0</td><td>0</td><td>1</td><td>2</td><td>3</td></tr><tr><td>y = 1</td><td>4</td><td>5</td><td>6</td><td>7</td></tr><tr><td>y = 2</td><td>8</td><td>9</td><td>10</td><td>11</td></tr></tbody></table>
+<p>The index of (x, y) is <strong><code>loc = x + y * width</code></strong>. Skip y complete rows, each with width elements, then move x places into the next row. In this grid, (2, 1) has index 2 + 1 × 4 = 6.</p><p>The width must belong to the array you are using: use the canvas width for <code>pixels</code>, and <code>img.width</code> for <code>img.pixels</code>. In the next example, the image and canvas dimensions match, so their indices match too.</p><p><strong>On paper:</strong> find the index of (3, 2). Which coordinates have index 9? Why is (4, 0) not a valid coordinate in this grid?</p><p>Nested loops visit the grid: the outer loop selects y (the row), and the inner loop visits x (the columns). Use <code>y &lt; height</code> and <code>x &lt; width</code>; the last valid coordinates are width − 1 and height − 1.</p></section>
+<section><h2>4. Read the Color Components</h2><p>A stored <code>color</code> value contains several components. It is not simply a brightness number. Use these functions to extract its red, green, and blue values:</p><pre><code>// Fragment: place inside a function to test.
+color original = color(180, 60, 30);
+float r = red(original);
+float g = green(original);
+float b = blue(original);
+println(r, g, b);</code></pre>
+<p>In the default RGB mode, each component ranges from 0 through 255. <code>color(r, g, b)</code> builds a color from three components; <code>color(gray)</code> gives all three the same value. The optional fourth component is alpha (transparency).</p><p>A simple grayscale conversion averages the components: (180 + 60 + 30) / 3 = 90. The output is RGB (90, 90, 90). This introductory average does not account for the eye's different sensitivities to the three colors.</p></section>
+<section><h2>5. Read an Image; Write a Filtered Canvas</h2><p>Download the <a href="../media/lesson12/practice.jpg" download>practice image</a>, save a new sketch, and add the image with <strong>Sketch → Add File…</strong>. It belongs in that sketch's <strong>data</strong> folder. The supplied image is 612 × 449 pixels; the canvas below has the same dimensions. If you use a different image, change the canvas dimensions to match it.</p><p>Run this complete sketch separately from the first example. You can also <a href="../code-examples/lesson12-pixels.zip" download>download both example sketches with the practice image</a>.</p><pre><code>PImage img;
+
+void setup() {
+  size(612, 449);
+  pixelDensity(1);
+  img = loadImage(&quot;practice.jpg&quot;);
+  if (img == null) {
+    println(&quot;Image missing: check data/practice.jpg&quot;);
+    exit();
+    return;
+  }
+  img.loadPixels();
+}
+
+void draw() {
+  loadPixels();
+
+  for (int y = 0; y &lt; height; y++) {
+    for (int x = 0; x &lt; width; x++) {
+      int loc = x + y * width;
+      color original = img.pixels[loc];
+      pixels[loc] = toGray(original);
+    }
+  }
+
+  updatePixels();
+}
+
+color toGray(color original) {
+  float gray = (red(original) + green(original) + blue(original)) / 3.0;
+  return color(gray);
+}</code></pre>
+<p><code>img.loadPixels()</code> prepares the source image array once. On every frame, <code>loadPixels()</code> prepares the canvas array, the loops read the source colors and write their filtered versions to the canvas, and <code>updatePixels()</code> displays the result.</p><p><code>toGray()</code> is a function that receives one color and returns another. Its result is stored in <code>pixels[loc]</code>. We do not change <code>img.pixels[loc]</code>, so the original image stays available.</p><p><strong>Trace one pixel:</strong> with width 612, calculate the index of (10, 3). If its source color is RGB (180, 60, 30), what is written to the canvas?</p></section>
+<section><h2>6. Make a Filter Respond</h2><p>To make the output depend on the mouse, keep reading the original image on each frame. Repeatedly changing the source colors would make an effect accumulate and could prevent you from restoring the original.</p><p>Useful tools for your own brightness filter:</p><ul><li><code>map(value, start1, stop1, start2, stop2)</code> converts a value from one range to another. For example, it can turn mouseX into a brightness factor.</li><li><code>constrain(value, low, high)</code> keeps a value within limits. Use it to keep color components in the 0–255 range.</li><li>A factor of 0 gives black, 1 keeps the original component, and 2 doubles it before limiting.</li></ul><p>For reading or changing just a few canvas pixels, <code>get(x, y)</code> and <code>set(x, y, c)</code> are convenient alternatives. A whole-image filter is a good reason to use an array and loops.</p></section>
+<section><h2>Check Your Work</h2><ul><li>Missing image? Check the filename, capitalization, extension, and the current sketch's data folder.</li><li>Wrong rows or index errors? Check dimensions, loop bounds, the index formula, and <code>pixelDensity(1)</code>.</li><li>No visible changes? Check which array you changed and whether you updated it.</li><li>Effect builds up every frame? Check whether you overwrote the source image.</li></ul><p><a href="../assignments/progassignment11.html">Programming Assignment 11: Pixel Practice</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

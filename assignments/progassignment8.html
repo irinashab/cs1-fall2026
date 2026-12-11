@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 8: Array Practice (Math/CS Majors)">
+  <title>CS1 – Programming Assignment 8: Array Practice (Math/CS Majors)</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 8: Array Practice (Math/CS Majors)</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><p><strong>Required for Math/CS majors, in addition to the mini-lab.</strong> Optional extra credit for everyone else.</p>
+<h2>1. Square the Elements</h2><p>Create an integer array of length 10 and fill it with small values of your choice. Use a loop to square each value and store it back in the same element. Do not create a second array. Print the original and final elements with their indices.</p>
+<h2>2. Sum Neighboring Elements</h2><p>Start with a fresh integer array of length 10. Replace each element except the last with the sum of that element and its next neighbor. Leave the last element unchanged. Update from left to right and print the array before and after.</p><p>Choose your loop bound so <code>a[i + 1]</code> always exists. Explain whether that next element has already been changed when you read it.</p>
+<h2>3. Calculate Two Sums</h2><p>Create an integer array of length 5. Compute the sum of all elements and, separately, the sum of elements at even indices. Print both sums with labels.</p><p>An even index is a position such as 0, 2, or 4; it does not mean that the value stored there is even. Check both sums on paper.</p>
+<h2>4. Store Colors</h2><p>Create an array of 50 random RGB colors. Initialize it once in <code>setup()</code>. Draw 50 shapes, with shape <code>i</code> using the stored color at index <code>i</code>. Do not generate new random colors on each frame.</p><p>For reference, <code>color[] palette = new color[50];</code> creates the array; <code>color(r, g, b)</code> creates a color value. Choose an arrangement that keeps all 50 shapes visible.</p>
+<h2>Submission</h2><p>Include your name, before/after output, and explanations in your sketches. Put the sketch folders inside one assignment folder and submit it as a ZIP through Brightspace. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson9.html">Back to Lesson 9</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

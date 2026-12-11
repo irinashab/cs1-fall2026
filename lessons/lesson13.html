@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Lesson 13: Introduction to 3D">
+  <title>CS1 – Lesson 13: Introduction to 3D</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Lesson 13: Introduction to 3D</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Add a Third Coordinate</h2><p>In 2D, a point has x and y coordinates. In 3D, it also has <strong>z</strong>, which describes depth. Use the <code>P3D</code> renderer by writing <code>size(600, 400, P3D);</code> in <code>setup()</code>.</p><ul><li>Increasing <strong>x</strong> moves right.</li><li>Increasing <strong>y</strong> moves down.</li><li>With the default camera, increasing <strong>z</strong> moves toward the viewer; negative z moves farther away.</li></ul><p>Positive z does not mean “higher.” It means closer. We will use Processing's default camera and modest depth values; no camera setup is needed.</p></section>
+<section><h2>2. Place a Shape by Moving the Origin</h2><p>You know <code>rect(x, y, w, h)</code>. A 3D box uses different arguments: <code>box(120)</code> draws a cube with side length 120, centered at the current origin. The 120 is a size, not a position.</p><p><code>translate(x, y, z)</code> moves the coordinate system's origin for subsequent drawing. To place a box at the canvas center, translate there first, then draw the box.</p><p>Run this complete Processing Java-mode sketch:</p><pre><code>float angle = 0;
+
+void setup() {
+  size(600, 400, P3D);
+}
+
+void draw() {
+  background(30);
+  lights();
+  fill(100, 170, 240);
+  stroke(255);
+
+  pushMatrix();
+  translate(width/2, height/2, 0);
+  rotateY(angle);
+  box(120);
+  popMatrix();
+
+  angle += 0.01;
+}</code></pre>
+<p><code>angle</code> is global, so it retains its value between frames. Each frame clears the picture, sets the drawing coordinates, rotates the box, draws it, and increases the angle for the next frame.</p><p>The transformation changes the coordinates used by subsequent drawing; it does not change <code>width</code>, <code>height</code>, or permanently move the box's stored geometry. Processing resets transformations at the beginning of each <code>draw()</code> call.</p>
+<p><strong>Try it:</strong> remove <code>rotateY(angle)</code>, then replace it with <code>rotateY(PI/6)</code>. Why does a fixed angle turn the box without making it spin over time? Restore the original call afterward.</p></section>
+<section><h2>3. Turn Around an Axis</h2><p>Rotations use radians, as arcs did earlier. <code>PI</code> is a half turn and <code>TWO_PI</code> a full turn. <code>radians(45)</code> converts 45 degrees to radians.</p><ul><li><code>rotateX(angle)</code> turns around the x-axis.</li><li><code>rotateY(angle)</code> turns around the y-axis.</li><li><code>rotateZ(angle)</code> turns around the z-axis, like a 2D rotation in the screen plane.</li></ul><p>Replace the Y rotation with X, then Z, and observe the differences. Combining rotations is allowed, but <strong>their order matters</strong>: later rotations use axes already affected by earlier transformations.</p><p>Translating to a position and then rotating turns the shape around that local origin. Rotating before translating also rotates the direction of the translation, so the shape may travel around the original origin instead. Try both orders using a small, fixed angle.</p></section>
+<section><h2>4. Keep Each Object's Transformations Separate</h2><p><code>pushMatrix()</code> saves the current coordinate transformation. <code>popMatrix()</code> restores it. Put a matching pair around the transformations for each object so the next object does not inherit them.</p><p>The pair saves transformations, not colors or other drawing styles. Set the fill and stroke that each object needs.</p><p>This second complete sketch draws two spheres with the same radius at different depths:</p><pre><code>void setup() {
+  size(600, 400, P3D);
+  sphereDetail(24);
+}
+
+void draw() {
+  background(30);
+  lights();
+  noStroke();
+
+  pushMatrix();
+  translate(180, 200, 75);
+  fill(255, 160, 80);
+  sphere(40);
+  popMatrix();
+
+  pushMatrix();
+  translate(420, 200, -150);
+  fill(100, 170, 240);
+  sphere(40);
+  popMatrix();
+}</code></pre>
+<p><code>sphere(40)</code> specifies a <strong>radius</strong>, unlike <code>box(120)</code>, which specifies side length. The nearer sphere appears larger because the default camera uses perspective. Its actual radius is still 40.</p><p><strong>Try it:</strong> set both z coordinates to 0, then exchange their original z values. Predict which sphere appears larger before running.</p><p><code>box(w, h, d)</code> draws a box with different width, height, and depth. <code>sphereDetail(24)</code> controls the number of subdivisions used to approximate a sphere. Compare 6 and 24 with visible outlines; changing detail changes smoothness, not the intended radius.</p></section>
+<section><h2>5. Light Helps Show Form</h2><p><code>lights()</code> supplies default lighting, making surfaces easier to distinguish. Call it inside <code>draw()</code> for an animated sketch, because lighting is reset for each frame. In the examples, lighting is set before the object transformations.</p><p>Compare the sphere sketch with and without <code>lights()</code>. For another experiment, replace it with these calls at the start of <code>draw()</code>, before the transformations:</p><pre><code>ambientLight(50, 50, 50);
+pointLight(255, 255, 255, mouseX, mouseY, 200);</code></pre>
+<p><code>ambientLight()</code> supplies general illumination. <code>pointLight(r, g, b, x, y, z)</code> places a light source; here its x and y follow the mouse. You do not need to memorize the full lighting library.</p></section>
+<section><h2>6. Beyond Boxes and Spheres</h2><p>A 3D point is three coordinates. A line connecting two points uses six:</p><pre><code>// Fragment inside a P3D sketch:
+line(0, 0, 0, 100, 0, -100);</code></pre>
+<p>Custom surfaces use <code>beginShape()</code>, <code>vertex(x, y, z)</code>, and <code>endShape()</code>. You can explore these later; boxes and spheres are enough for this lesson's practice.</p></section>
+<section><h2>Check Your Understanding</h2><ul><li>Does a larger z coordinate move an object upward or closer?</li><li>Why does <code>box()</code> not need position arguments?</li><li>What does <code>popMatrix()</code> restore? Does it restore the fill color?</li><li>Why can two spheres with the same radius appear different in size?</li><li>Which value must change between frames to animate a rotation?</li></ul><p><a href="../assignments/progassignment12.html">Programming Assignment 12: A First Look at 3D</a></p>
+<p><a href="../code-examples/lesson13-3d.zip" download>Download the two complete example sketches</a>.</p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 11: Pixel Practice">
+  <title>CS1 – Programming Assignment 11: Pixel Practice</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 11: Pixel Practice</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Index a Grid</h2><p>On paper, draw a 5 × 3 pixel grid and label its array indices. Find the index of (4, 2), then the coordinates of index 7. Show how you used the width.</p>
+<h2>2. Make Pixel Bands</h2><p>Use the canvas pixel array to draw alternating black and white horizontal bands, each ten pixels tall. Use nested loops and <code>pixelDensity(1)</code>. Explain your condition and test pixels on both sides of a band boundary.</p>
+<h2>3. Change an Image's Colors</h2><p>Use the lesson's image-processing sketch to make two filters of your own:</p><ul><li>A channel swap: exchange two RGB components.</li><li>A negative: replace each RGB component with 255 minus its original value.</li></ul><p>Write a color-returning function for each filter. Calculate one RGB example on paper before applying each filter to the image.</p>
+<h2>4. Mouse-Controlled Brightness</h2><p>Make the mouse's horizontal position control brightness. The left edge should produce black, the center the original colors, and the right edge up to double the original component values. Limit the results to 0–255. Always read the original source colors so moving back to the center restores them.</p><p>Test RGB (180, 60, 30) with factors 0, 1, and 2 on paper, then test the sketch. The lesson introduces <code>map()</code> and <code>constrain()</code>; decide where each belongs.</p>
+<h2>Optional: Choose One Extension</h2><ul><li><strong>Mirror:</strong> reverse an image horizontally. Work out which source x coordinate should supply each output pixel.</li><li><strong>Flashlight:</strong> make pixels brighter near the mouse and darker farther away.</li><li><strong>Pointillism:</strong> sample image colors and use them to draw accumulating circles instead of individual pixels.</li></ul>
+<h2>Submission</h2><p>Submit one ZIP containing your sketch folders, their data folders, and a readable image or PDF of your paper work. Include your name and a short comment describing one pixel's source index, color calculation, and output index. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson12.html">Back to Lesson 12</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

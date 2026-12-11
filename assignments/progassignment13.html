@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 13: Vectors and Motion">
+  <title>CS1 – Programming Assignment 13: Vectors and Motion</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 13: Vectors and Motion</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><h2>1. Work with Components</h2><p>Let a = (3, 4) and b = (−1, 2). Calculate a + b, a − b, and 2a. Find the magnitude of a and the components after normalizing it. Predict first, then use a short sketch to check. Use independent vectors for each calculation so one test does not change the next test's input.</p>
+<h2>2. Convert a Bouncing Ball</h2><p>Rewrite your earlier single-ball sketch with PVectors for position and velocity. Keep the entire ball inside the canvas and bounce at all four edges. Your converted sketch should preserve the original behavior.</p><p>Use vector addition for movement and change the appropriate velocity component at a collision. You do not need a separate variable for each x and y component.</p>
+<h2>3. Add Acceleration</h2><p>Use the Mover example to compare constant velocity with constant acceleration. Try downward acceleration with an initially upward velocity, and compare the motion with and without the speed cap. Add a short comment explaining what you observed and why. Keep the reset behavior so the comparison can repeat.</p>
+<h2>4. Toward the Mouse</h2><p>Make an object accelerate toward the mouse. Calculate the direction using the mouse position and the object's current position, normalize it, and choose a small acceleration strength. Limit the velocity so it does not grow without bound.</p><p>The object may overshoot or orbit the mouse; stopping smoothly at the target is not required. Test the mouse on different sides of the object. Explain why you used target minus position and why you normalized the direction.</p>
+<h2>Optional Extensions</h2><ul><li>Make the object accelerate away from the mouse instead.</li><li>Use several independent Mover objects with different starting values.</li><li>Draw a triangle that faces its velocity using <code>heading()</code>.</li></ul>
+<h2>Submission</h2><p>Submit your complete sketch folders in one ZIP through Brightspace. Include your name, component calculations, and short explanation comments. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p><p><a href="../lessons/lesson14.html">Back to Lesson 14</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

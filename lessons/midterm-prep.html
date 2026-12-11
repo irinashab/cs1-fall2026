@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Midterm Exam: Review">
+  <title>CS1 – Midterm Exam: Review</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Midterm Exam: Review</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section><p>The written midterm checks your understanding of the material through Lesson 9. It is a <strong>paper-and-pencil, closed-book, closed-notes exam</strong>; no electronic devices. You will have the full class period. The exam date will be announced for your section.</p>
+<h2>What to Review</h2><ul>
+<li><strong>Drawing:</strong> coordinates, canvas dimensions, drawing order, rectangle corners versus ellipse centers.</li>
+<li><strong>Variables:</strong> types, assignment, updates, and memory diagrams.</li>
+<li><strong>Scope:</strong> where a variable can be used; global state versus local variables.</li>
+<li><strong>Decisions:</strong> comparisons, <code>if–else</code>, AND, OR, NOT, and truth tables.</li>
+<li><strong>Events:</strong> the Boolean variable <code>mousePressed</code> versus <code>void mousePressed()</code>; a held button versus a switch.</li>
+<li><strong>Loops:</strong> initialization, condition, update, iteration counts, termination, and rewriting <code>for</code> as <code>while</code>. A loop inside <code>draw()</code> does not make one frame per iteration.</li>
+<li><strong>Number systems:</strong> base, place value, binary conversions and carrying, bits and bytes; basic octal/hex place values and bit grouping.</li>
+<li><strong>Functions:</strong> definition versus call, formal and actual parameters, local copies of numeric values, return values versus printing.</li>
+<li><strong>Arrays:</strong> declaration versus creation, indices versus values, element assignment, <code>.length</code>, safe loop bounds, and shared references.</li>
+<li><strong>Random values:</strong> the upper bound is excluded, and <code>random()</code> returns a <code>float</code>. Convert when you need an integer.</li>
+</ul>
+<h2>How to Prepare</h2><p>Trace short examples on paper before running them. Draw variable boxes or indexed array boxes. For an error question, first decide whether the code can compile. If it cannot, explain the error instead of inventing output.</p>
+<p>For each loop, identify which value changes and when. For each function call, track its inputs and what happens to its returned value. For each array access, calculate the index before looking up the element.</p>
+<p>Understand the examples rather than memorizing them. You do not need to memorize media filenames, library installation steps, or a complete project.</p>
+<p><a href="midterm-practice-sheet.html">Practice questions</a> · <a href="midterm-guidelines.html">Midterm project</a></p></section>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>

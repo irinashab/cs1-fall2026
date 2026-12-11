@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="Programming Assignment 10: Family Resemblance">
+  <title>CS1 – Programming Assignment 10: Family Resemblance</title>
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body id="top">
+  <header>
+    <h1>Programming Assignment 10: Family Resemblance</h1>
+  </header>
+
+  <div id="navigation-placeholder"></div>
+
+  <main>
+    <section id="inheritance-lab">
+    <h2>Programming Assignment 10: Family Resemblance</h2>
+    <p>Your creation is getting a relative. Turn your class from the previous lab into a small family—or start fresh with a new idea.</p>
+    <p>A blinking robot could gain a nervous cousin. A plant could become a flowering plant. A creature could gain a fire-breathing relative. Pick a relationship you can explain with <strong>“is a”</strong>: a flowering plant <em>is a</em> plant.</p>
+
+    <h3>The Challenge</h3>
+    <p>Build a Processing sketch with a <strong>superclass and one subclass</strong>. Keep shared state and behavior in the superclass. Use <code>extends</code> to define the subclass, and have its constructor call <code>super(...)</code> to initialize the inherited state. Put that call first in the constructor.</p>
+    <ul>
+      <li>Give the subclass at least <strong>one new instance variable</strong> that matters to its appearance or behavior.</li>
+      <li><strong>Override one method</strong> with the same name and parameter list as the superclass method. Make the difference visible. You may use <code>super.display()</code> or another superclass method to build on the original behavior.</li>
+      <li>Show <strong>one superclass object and one subclass object</strong> together. Create them in <code>setup()</code> and call their methods in <code>draw()</code>. Make the superclass concrete for this lab; you do not need <code>abstract</code>.</li>
+    </ul>
+    <p>Reuse the shared code instead of copying it into the subclass. A new class name or color alone is not enough—give the relative a distinct feature or behavior.</p>
+
+    <h3>Make Your Case</h3>
+    <p>At the top of your sketch, write a few lines: What is the “is a” relationship? What do both objects share? What makes the subclass different?</p>
+    <p>Test your family: change a shared method and check that both objects use the change where expected. Then change the subclass's new state and check that only its object is affected. Add a brief comment describing your test and which version of the overridden method runs for each object.</p>
+
+    <h3>Turn It In</h3>
+    <p>Submit the complete sketch folder as a ZIP through Brightspace, with your short design and testing comments and a screenshot showing both family members. Follow the <a href="../resources/submission.html">submission guidelines</a>.</p>
+    <p><strong>Extra family drama:</strong> Add a second subclass. Or store your objects in an array of the superclass type and call the overridden method in a loop—same call, different responses.</p>
+  </section><p><a href="../lessons/lesson11.html">Back to Lesson 11</a></p>
+    <p class="back-to-top">
+  <a href="#top">↑ Back to top</a>
+</p>
+  </main>
+
+  <div id="footer-placeholder"></div>
+
+  <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+</body>
+</html>
