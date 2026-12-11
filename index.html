@@ -1,0 +1,107 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="author" content="Irina Shablinsky">
+  <meta name="description" content="CS1, Fall 2026 course website">
+    <title>CS1 Fall 2026 </title>
+    <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+    <header>
+        <h1> Computer Science 1 </h1>
+        <h1>Fall 2026</h1>
+       
+    </header>
+    <div id="navigation-placeholder"></div>
+
+    <main>
+    <section class="welcome">
+    <p>
+      Welcome to Computer Science I. This course introduces the fundamental ideas of programming and computational thinking using the Processing programming environment. The website contains lesson notes, 
+      assignments, and course resources that support the course throughout the semester.
+    </p>
+    <br>
+    <p><em>I hope these notes help someone discover the elegance of computer science.</em></p>
+  </section>
+        <section class="instructor-info">
+            <h3>Instructor</h3>
+            <p><strong>Irina Shablinsky</strong><br>
+            Email: irina.shablinsky@purchase.edu<br>
+            Office: NS 3002<br>
+            Office Hours: Tuesday, Friday 1:30 p.m. – 2:15 p.m. and 6:10 p.m. – 6:40 p.m.</p>
+        </section>
+        <section class="schedule-location">
+        
+                   
+                    <p><strong>Schedule:</strong> Wednesday 3:00 pm – 6:40 pm</p>
+                    <p><strong>Location:</strong> NS 1013 (New Media Lab)</p>
+                    
+               
+        </section>
+         <section class="la-info">
+        <h3>My Helpers</h3>
+        <p><strong>Selin Anli</strong><br>
+            Email: SELIN.ANLI@purchase.edu<br>
+            Email Selin for help, specify several possible meeting times.<br>
+            </p>
+            <p> You can schedule an appointment with Joseph Mathew at the Einstein Corner<br>
+            His office hours:Wednesdays and Fridays, 11:00 a.m.–1:00 p.m          
+            </p>
+             </section>
+        
+        
+        <section class="announcements">
+    <h2>Announcements</h2>
+    <h3>Final Class, Project Presentations, and Submission Deadline</h3>
+<p>Our last class of the semester is Wednesday, December 2. We’ll have final project presentations at the end of class. Be ready to share your progress, even if your project isn’t quite finished. </p>
+      <p>Be prepared to answer questions about your code!</p>
+    <p>Your final project and report is due Wednesday, December 9, at 3:00 p.m. This is a firm deadline!</p>
+  
+      
+  </section>
+
+    </main>
+    
+    <div id="footer-placeholder"></div>
+
+ <script>
+  const siteRoot = window.location.hostname.endsWith("github.io")
+    ? `/${window.location.pathname.split("/").filter(Boolean)[0]}/`
+    : "/";
+
+  fetch(`${siteRoot}assets/includes/navigation.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Navigation request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      const placeholder = document.getElementById("navigation-placeholder");
+      placeholder.innerHTML = html;
+
+      placeholder.querySelectorAll("a[data-path]").forEach(link => {
+        link.href = `${siteRoot}${link.dataset.path}`;
+      });
+    })
+    .catch(error => console.error("Navigation load failed:", error));
+
+  fetch(`${siteRoot}assets/includes/footer.html`)
+    .then(response => {
+      if (!response.ok) {
+        throw new Error(`Footer request failed: ${response.status}`);
+      }
+      return response.text();
+    })
+    .then(html => {
+      document.getElementById("footer-placeholder").innerHTML = html;
+    })
+    .catch(error => console.error("Footer load failed:", error));
+</script>
+
+
+</body>
+</html>  
